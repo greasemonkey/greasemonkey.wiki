@@ -1,0 +1,17 @@
+%{color:red;font-size:1.5em}This document is a draft!  Please be careful.%
+
+h1. Availability
+
+We want user scripting to be universally available.  This comes in a variety of ways.
+
+User script platforms should exist, and work, regardless of the browser involved.  Any user script should, ideally, function perfectly in all user script platforms.
+
+Authoring user scripts should be as straightforward as possible.  Advanced features and abilities are very nice, but not when they create artificial barriers to entry, and not when they cause serious interoperability problems.
+
+h1. Compatibility
+
+Greasemonkey has "millions of users":http://www.greasespot.net/2009/09/who-uses-greasemonkey.html and "tens of thousands of scripts":http://userscripts.org/scripts exist.  We never want to introduce a change that causes a significant portion of these users to have problems, or scripts to break.  This means, for better or worse, we live with the design decisions in the past, and adapt our future changes to ensure that they continue to exist and work as they always have.
+
+h1. Safety
+
+Greasemonkey should be perfectly safe for the end user.  It should not create any security vulnerabilities, or assist in any privacy leaks.  To all extents possible, Greasemonkey should also impose these restrictions on user scripts: it should not be possible for a user script, either intentionally malicious or accidentally problematic, to cause either security or privacy problems for the end user.
