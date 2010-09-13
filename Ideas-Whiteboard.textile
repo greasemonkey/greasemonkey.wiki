@@ -6,8 +6,7 @@ As the name implies, this is a "whiteboard" or brainstorming area for ideas on h
 ** Automatic installing of depended-upon scripts.
 ** "I must run before" / "I must run after" dependencies.
 * Cross-script communication.
-* Do not treat a <tt>text/html</tt> page as a user script. (Is this breaking?)
-* A GM_ API to provide access to a SQLite database.
+* Do not treat a <tt>text/html</tt> page as a user script. (Is this breaking?)A GM_ API to provide access to a SQLite database.
 * Script updating, something like how extensions can update.
 * Make script management console itself greasemonkeyable?
 * Add @content-type based @include-esque metadata imperative
@@ -22,3 +21,4 @@ As the name implies, this is a "whiteboard" or brainstorming area for ideas on h
 * Implement some sort of "@match":http://groups.google.com/group/greasemonkey-dev/msg/f3acf7a809365c0a?hl=en metadata imperative, to replace @include/@exclude.
 * Let scripts run against the "real" window, with no XPCNativeWrappers or other security-focused hindrances.
 * Require scripts to have an @id (exactly like Firefox extensions), do not identify them by namespace + name.
+* Create a new unified (across platforms) "user script API" interface, remove all the GM_xyz functions.
