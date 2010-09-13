@@ -1,0 +1,179 @@
+<div style="border: 3px dotted ; margin: 1em; padding: 0.5em; color: red; font-size: 1.2em; text-align: center;">
+<p>*This command can open certain "Security":security holes in a "user script":user-script, and it is recommended to use this command sparingly.*</p>
+<p><b>Please be sure to read the entire article and understand it before using it in a script.</b>
+</p>
+</div>
+
+<a name="Description"></a><h2>Description</h2>
+
+This "API":greasemonkey-manual-api object allows a "User script":user-script to access "_custom_" properties--variable and functions defined in the page--set by the web page. The @unsafeWindow@ object is shorthand for @window.wrappedJSObject@. It is the raw window object inside the XPCNativeWrapper provided by the Greasemonkey "sandbox":sandbox.
+
+<ul>
+<li>*USE OF UNSAFEWINDOW IS INSECURE, AND IT SHOULD BE AVOIDED WHENEVER POSSIBLE.*</li>
+</ul>
+
+@unsafeWindow@ bypasses the "Greasemonkey":greasemonkey enabled "XPCNativeWrapper":xpcnativewrapper based security model, which exists to make sure that malicious web pages cannot alter objects in such a way as to make greasemonkey scripts (_which execute with more privileges than ordinary JavaScript running in a web page_) do things that their authors or users did not intend. User scripts should therefore avoid calling or in any other way depending on any properties on "unsafeWindow":unsafewindow - especially if they are executed for arbitrary web pages, such as those with "@include":greasemonkey-manual-metadata-block#.40include ==*==, where the page authors may have subverted the environment in this way.
+
+"Examples":#Examples | "Alternatives to unsafeWindow":#Alternatives_to_unsafeWindow | "See Also":#See_Also | "Notes":#Notes
+
+<a name="Syntax"></a><h2>Syntax</h2>
+
+*unsafeWindow*
+
+<dl>
+<dd>Value: Object</dd>
+<dd>Returns: Variant</dd>
+<dd>Compatibility: "Greasemonkey 0.5b+":version-history#0.5_beta</dd>
+</dl>
+
+"top":#main
+
+<a name="Examples"></a><h2>Examples</h2>
+
+<pre>unsafeWindow.SomeVarInPage = "Testing";</pre>
+
+<pre>unsafeWindow.SomeFunctionInPage("Test");</pre>
+
+<pre>var oldFunction = unsafeWindow.SomeFunctionInPage;
+unsafeWindow.SomeFunctionInPage = function(text) {
+  alert('Hijacked! Argument was ' + text + '.');
+  return oldFunction(text);
+};</pre>
+
+<dl>
+<dd>For issues with "GM_getValue":gm_getvalue, "GM_setValue":gm_setvalue and "GM_xmlhttpRequest":gm_xmlhttprequest, see 0.7.20080121.0_compatibility.</dd>
+</dl>
+
+"top":#main
+
+<a name="Alternatives_to_unsafeWindow"></a><h2>Alternatives to unsafeWindow</h2>
+
+"Events":#Events | "Functions defined in the page":#Functions_defined_in_the_page | "Attach script to page":#Attach_script_to_page
+
+<a name="Events"></a><h3>Events</h3>
+
+Event listeners never need to be created on unsafeWindow. Rather than using
+
+<pre>unsafeWindow.onclick = function(event) { /* some code */ };</pre>
+
+use:
+
+<pre>window.addEventListener(
+  "click",
+  function(event) {
+    // some code
+  },
+  false
+);</pre>
+
+See also "addEventListener at MDC":http://developer.mozilla.org/en/docs/DOM:element.addEventListener
+
+"top":#main | "back":#Alternatives_to_unsafeWindow
+
+<a name="Functions_defined_in_the_page"></a><h3>Functions defined in the page</h3>
+
+If a user script must execute a page function, it can use the "*location hack*":location-hack to call it safely. This involves setting @location.href@ to a @javascript:@ URL, which is like using a bookmarklet. For example:
+
+<pre>location.href = "javascript:void(pageFunc(123));";</pre>
+
+Larger blocks of code independent of the Greasemonkey context/APIs can also be executed this way:
+
+<pre>location.href = "javascript:(" + function() {
+  /*
+    Some code here.
+      Note that the Greasemonkey API is not directly accessible within this function.
+  */
+} + ")();";</pre>
+
+or a more specific example:
+
+<pre>location.href = "javascript:(" + encodeURI(uneval(function() { /* some code */ })) + ")();";</pre>
+
+This code will run in the page context without leaking the "sandbox":sandbox. This code is completely separate from the rest of the script scope, sometimes limiting its usefulness. For example, data cannot be returned by the function.
+
+Another drawback is that this technique is rather ugly. Still, it is preferred over @unsafeWindow@.
+
+"top":#main | "back":#Alternatives_to_unsafeWindow
+
+<a name="Attach_script_to_page"></a><h3>Attach script to page</h3>
+
+"Method 1":#Attach_Method_1 | "Method 2":#Attach_Method_2 | "Method 3":#Attach_Method_3 | "back":#Alternatives_to_unsafeWindow
+
+<a name="Attach_Method_1"></a><h4>Method 1</h4>
+
+<pre>function myScript() {
+  for (var x in document) {
+    /* some code with x */
+  }
+  /* some code */
+}
+
+/*
+  Attaches script into page body and executes it via an anonymous function call.
+    NOTES:
+      Script can therefore reference variables on the page,
+      but likewise cannot use Greasemonkey API methods
+*/
+
+var script = document.createElement("script");
+script.type = "application/javascript";
+script.textContent = "(" + myScript + ")();";
+
+document.body.appendChild(script);</pre>
+
+"top":#main | "back":#Attach_script_to_page
+
+<a name="Attach_Method_2"></a><h4>Method 2</h4>
+
+<pre>window.addEventListener(
+  "DOMTitleChanged",
+  function() {
+    var redirectURL = window.name;
+  },
+  false
+);
+
+var sGetter = document.createElement("script");
+sGetter.type = "application/javascript";
+sGetter.textContent =
+    "function uXHR(url) {"
+  + "  var xhr = new XMLHttpRequest();"
+  + "  xhr.onreadystatechange = function() { "
+  + "    if (xhr.status == 301 || xhr.status == 302) {"
+  + "      window.name = xhr.getResponseHeader('Location');"
+  + "      document.title = document.title;"
+  + "    }"
+  + "  };"
+  + "  xhr.open('HEAD', url, true);"
+  + "  xhr.send(null);"
+  + "}";
+
+document.body.appendChild(sGetter);
+
+unsafeWindow.uXHR(url);</pre>
+
+"top":#main | "back":#Attach_script_to_page
+
+<a name="Attach_Method_3"></a><h4>Method 3</h4>
+
+Place this code at the very beginning of the script to inject the entire script into the page using the location hack. Like "Method 1":#Attach_Method_1, this will give the script access to variables on the page, but not access to Greasemonkey API methods.
+
+<pre>if (typeof window.wrappedJSObject == "object") {
+  location.href = "javascript:(" + encodeURI(arguments.callee.toSource()) + ")();";
+  return;
+}</pre>
+
+*Be very careful when using the wrappedJSObject property. It is just as dangerous as unsafeWindow is.*
+
+"top":#main | "back":#Attach_script_to_page
+
+<a name="See_Also"></a><h2>See Also</h2>
+
+"top":#main
+
+<a name="Notes"></a><h2>Notes</h2>
+
+<ul>
+<li>BUG: In Firefox 3.0 the @prototype@ field will always be @undefined@ for objects accessed through @unsafeWindow@. "Method 1":#Attach_Method_1 can be used as a workaround for this problem.</li>
+</ul>
+"top":#main
