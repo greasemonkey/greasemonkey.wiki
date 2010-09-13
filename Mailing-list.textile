@@ -1,0 +1,7 @@
+The "Greasemonkey":greasemonkey mailing list was originally hosted at "mozdev":http://greasemonkey.mozdev.org/. The archive of that list is available online at the "mozdev Greasemonkey Archives":http://mozdev.org/pipermail/greasemonkey/.
+
+In October of 2006, the mailing list was moved to "Google Groups":http://groups.google.com/ after experiencing performance and delivery problems. At this time it was split into two separate lists; one intended for end users and "user script":User-Script authors and one for internal Greasemonkey development.
+
+
+* "End user":http://groups.google.com/group/greasemonkey-users list
+* "Developers":http://groups.google.com/group/greasemonkey-dev list
