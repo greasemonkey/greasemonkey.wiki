@@ -1,0 +1,60 @@
+<a name="Description"></a><h2>Description</h2>
+
+This "API":greasemonkey-manual-api method retrieves an array of preference names that start with the branch's root.
+
+Values are saved in the "Firefox preferences":https://developer.mozilla.org/en/Code_snippets:Preferences back end and can be manually changed by typing "about:config":http://kb.mozillazine.org/About:config in the address bar and searching for the preference name @greasemonkey.scriptvals.namespace/name.foo@.
+
+"Examples":#Examples | "See Also":#See_Also | "Notes":#Notes
+
+<a name="Syntax"></a><h2>Syntax</h2>
+
+*GM_listValues()*
+
+<dl>
+<dd>Value: Function</dd>
+<dd>Returns: String Array</dd>
+<dd>Compatibility: "Greasemonkey 0.8.1+":version-history#0.8.20090123.1</dd>
+<dd>
+<table style="border-style:solid; background:#FFFFE0;">
+<caption>Parameters</caption>
+<th colspan="1" style="text-align: center; background: #CC9900;">Properties</th>
+</table>
+</dd>
+<dd>There are currently no properties.</dd>
+</dl>
+
+"top":#main
+
+<a name="Examples"></a><h2>Examples</h2>
+
+"Core":#Core | "Array of values":#Array_of_values
+
+<a name="Core"></a><h3>Core</h3>
+
+<pre>GM_log(GM_listValues());</pre>
+
+"top":#main
+
+<a name="Array_of_values"></a><h3>Array of values</h3>
+
+<pre>var vals = new Array();
+for each(var val in GM_listValues())
+  vals.push(GM_getValue(val));</pre>
+
+<pre>var vals = GM_listValues().map(GM_getValue);</pre>
+
+"top":#main
+
+<a name="See_Also"></a><h2>See Also</h2>
+
+<ul>
+<li>"GM_getValue":gm_getvalue</li>
+<li>"GM_setValue":gm_setvalue</li>
+<li>"GM_deleteValue":gm_deletevalue</li>
+</ul>
+
+"top":#main
+
+<a name="Notes"></a><h2>Notes</h2>
+
+"top":#main
