@@ -23,3 +23,8 @@ As the name implies, this is a "whiteboard" or brainstorming area for ideas on h
 * Let scripts run against the "real" window, with no XPCNativeWrappers or other security-focused hindrances.
 * Require scripts to have an @id (exactly like Firefox extensions), do not identify them by namespace + name.
 * Create a new unified (across platforms) "user script API" interface, remove all the GM_xyz functions.
+* Revamp metadata handling so that ...
+** The file on disk is authoritative.
+*** Includes and Excludes would disappear from the UI (only experts change them, and having them in both places is why this is hard/impossible now.)
+** Changes to the file metadata are mirrored immediately in the UI.
+** Problem: @resource/@require changes.
