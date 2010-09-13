@@ -1,0 +1,22 @@
+*Script order* is:
+
+* The order in which "scripts":user-script are installed.
+* The order in which scripts are executed.
+* The order in which scripts are shown in the "script manager":greasemonkey-manual-manage-dialog.
+
+This order is stored in the "config.xml":configxml file, which also stores script "metadata":greasemonkey-manual-metadata-block and custom "include and exclude rules":include-and-exclude-rules.
+
+When a script is installed or reinstalled, it is placed at the end of the script order. When a script is modified in place, it is not reordered.
+
+<a name="Reordering_scripts"></a><h2>Reordering scripts</h2>
+
+There are two ways to modify the order that scripts run in.
+
+* Open the Greasemonkey "Script Manager":greasemonkey-manual-manage-dialog and edit the order on the left-hand side.  You can reorder the scripts via drag &amp; drop with the mouse, Alt+Up and Alt+Down.
+
+_The lower down the script is on this list, the later it is executed._
+
+* Alternatively, you can edit the "config.xml":configxml file. This is an "XML":http://wikipedia.org/wiki/XML file that contains a block starting with @<Script>@ and ending with @</Script>@ for each script that you currently have installed.
+The order in which the scripts are shown in this file also determines which order scripts are executed.
+
+_*Warning: Be sure to make a backup copy of the file before editing config.xml*_
