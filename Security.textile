@@ -1,0 +1,30 @@
+This page is a description of "Greasemonkeys":greasemonkey security model. For tips you can apply directly to your scripts, see <strong>"Security tips":security-tips</strong>.
+
+"Overview":#Overview | "unsafeWindow":#unsafeWindow | "See Also":#See_Also
+
+<a name="Overview"></a><h2>Overview</h2>
+
+"Historically":version-history, Greasemonkey would inject a "user script":user-script into a page by creating a @<script>@ tag with the user script contents inline, and appending it to the content pages DOM.
+
+Mark Pilgrim originally "described a security flaw":http://mozdev.org/pipermail/greasemonkey/2005-July/004022.html with this design, on July 19th 2005, while Greasemonkey was at "version 0.3.4":version-history#0.3.4. Greasemonkey "version 0.3.5":version-history#0.3.5 was immediately released, with all "GM_* functions":Greasemonkey-Manual-API disabled, to plug the security hole.
+
+To fix the security flaw, "XPCNativeWrappers":xpcnativewrapper, a new feature of the then-in-development Firefox 1.5, were used to isolate privileged user script code from insecure content pages. Certain other changes were made, including restrictions on the "GM_xmlhttpRequest":gm_xmlhttprequest method, to disallow access to local files.
+
+"top":#main
+
+<a name="unsafeWindow"></a><h2>unsafeWindow</h2>
+
+Wrapping the "user script":user-script environment this way creates a "sandbox":sandbox. This sandbox introduces many side effects and limitations. To allow maximum flexibility for user script authors, the "unsafeWindow":unsafewindow property was added in to the sandbox.
+
+The @window@ object functions as the global scope in JavaScript. For user scripts, this global window option is in fact a _"deep wrapper"_ of the content window. The content window can be accessed by user scripts, but only indirectly through the wrapper. The @unsafeWindow@ property is a direct line to the actual content window.
+
+Use of the @unsafeWindow@ property should be avoided whenever possible. Its use has the potential to open up all the original security holes that introducing the "XPCNativeWrappers":xpcnativewrapper fixed. When a user script relies on the @unsafeWindow@ property, it should be included only on trusted pages, and even then is not guaranteed to be safe.
+
+<a name="See_Also"></a><h2>See Also</h2>
+
+<ul>
+<li>"Greasemonkey Manual - Environment":greasemonkey-manual-environment</li>
+<li>"Slashdot: Firefox Greasemonkey Extension Security Problem":http://it.slashdot.org/article.pl?sid=05/07/19/143241</li>
+</ul>
+
+"top":#main
