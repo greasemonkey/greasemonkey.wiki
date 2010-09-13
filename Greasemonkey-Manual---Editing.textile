@@ -1,0 +1,50 @@
+p<. "&laquo; previous":greasemonkey-manual-monkey-menu
+
+<a name="User_Script_Flow"></a><a name="Description"></a><h2>User Script Flow</h2>
+
+A "user script":user-script is a plain text file with a file extension of @.user.js@. Typically a "metadata block":greasemonkey-manual-metadata-block is included.  Although this is not strictly required *it is highly recommended*.
+
+Creation of a user script can be done with any plain text editor. Upon completion of a script it may be distributed via any server method available or even a specialized user script hosting site such as "userscripts.org":http://userscripts.org userscripts.org.
+
+The tricky part of course is what happens between starting a script and when the script is finished.
+Manually walking through all the steps will ensure common understanding of what is going on.
+
+"Picking an Editor":#Picking_an_Editor | "Creating the Script":#Creating_the_Script | "Editing the Script":#Editing_the_Script | "Changing the Editor":#Changing_the_Editor | "That's It!":#That.27s_It.21
+
+<a name="Picking_an_Editor"></a><h2>Picking an Editor</h2>
+
+Most ScriptWrights use a familiar built in text editor such as Windows Notepad, Linux KDE Kwrite/Kate, Linux Gnome gedit, or Mac OS X TextEdit. However some may not include mono-spaced fonts, syntax highlighting and brace matching. For more information, and choices, see "Wikipedia's comparison of text editors":http://en.wikipedia.org/wiki/Comparison_of_text_editors.
+
+"top":#main
+
+<a name="Creating_the_Script"></a><h2>Creating the Script</h2>
+
+Begin with creating the text file in a favorite plain text editor. It should contain the "metadata block":greasemonkey-manual-metadata-block with at least  the "==@==name":greasemonkey-manual-metadata-block#.40name, "==@==namespace":greasemonkey-manual-metadata-block#.40namespace, a brief "==@==description":greasemonkey-manual-metadata-block#.40description and any appropriate "==@==include":greasemonkey-manual-metadata-block#.40include and "==@==exclude":greasemonkey-manual-metadata-block#.40exclude "rules":include-and-exclude-rules. Once this has been completed continuation of writing the actual code may occur.  However it is not yet necessary, and can be considered counterproductive for new script wrights. Now the script stub is ready to be installed into Greasemonkey.
+
+"top":#main
+
+<a name="Editing_the_Script"></a><h2>Editing the Script</h2>
+
+At this point Greasemonkey has already made a copy of the script installed and placed it in the "scripts directory":scripts-directory. Any future page loads which match the "include and exclude rules":include-and-exclude-rules will execute the script. Close the text editor and optionally delete the original source file.
+
+Next is finding and editing the copy of the script that Greasemonkey is working with.
+This may be done directly as explained in the "FAQ":faq#Yes.2C_but_how_can_I_edit_a_script_without_going_through_Greasemonkey.3F, or by one of two shortcuts Greasemonkey provides.
+The first shortcut would be the edit button in the "manage dialog":greasemonkey-manual-manage-dialog. Alternately a quick right-click in the "monkey menu":greasemonkey-manual-monkey-menu will produce the same results.
+
+Working with the copy of the script that Greasemonkey has installed, code changes will be immediately available excluding certain changes in the metadata block mentioned "here":greasemonkey-manual-metadata-block#Caveats. When all changes are completed, simply save the file and reload any pages that apply.
+
+"top":#main
+
+<a name="Changing_the_Editor"></a><h2>Changing the Editor</h2>
+
+Currently, the easiest way of changing the default editor is via the "about:config":http://kb.mozillazine.org/About:config page. Find the @greasemonkey.editor@ preference. Double-click it, and type or paste in the location of the script editor to use.
+
+"top":#main
+
+<a name="That.27s_It.21"></a><h2>That's It!</h2>
+
+Writing scripts for "Greasemonkey":greasemonkey is not hard. What can get difficult, however, is working with the quirks and limitations that the script runs under; Some things that work perfectly in a normal web page, copied and pasted directly to a "user script:User-Script suddenly fail. It's important to know how the "environment":greasemonkey-manual-environment the scripts run in works.
+
+"top":#main
+
+p>. "next &raquo;":greasemonkey-manual-other-useful-tools
