@@ -1,0 +1,81 @@
+<a name="Description"></a><h2>Description</h2>
+
+This "API":greasemonkey-manual-api method allows user script authors to persist simple values locally.
+
+Strings, Booleans, and Integers are currently the only allowed data types. Values are saved in the "Firefox preferences":https://developer.mozilla.org/en/Code_snippets:Preferences back end and can be manually changed by typing "about:config":http://kb.mozillazine.org/About:config in the address bar and searching for the preference name @greasemonkey.scriptvals.namespace/name.foo@.
+
+The Firefox preference store is not designed for storing large amounts of data. There are no hard limits, but very large amounts of data may cause Firefox to consume more memory and/or run more slowly.
+
+"Examples":#Examples | "See Also":#See_Also | "Notes":#Notes
+
+<a name="Syntax"></a><h2>Syntax</h2>
+
+*GM_setValue(* _name_, _value_ *)*
+
+<dl>
+<dd>Value: Function</dd>
+<dd>Returns: undefined</dd>
+<dd>Compatibility: "Greasemonkey 0.3b+":version-history#0.3_beta</dd>
+<dd>
+<table style="border-style:solid; background:#FFFFE0;">
+<caption>Parameters</caption>
+<th colspan="2" style="text-align: center; background: #CC9900;">Properties</th>
+<tr>
+<td style="border: 0 !important;">"**name**":#name</td>
+<td style="border: 0 !important;">"**value**":#value</td>
+</tr>
+</table>
+</dd>
+<dd>All properties are optional except "name":#name and "value":#value.</dd>
+</dl>
+
+"top":#main
+
+<a name="Properties"></a><h3>Properties</h3><hr/>
+
+<a name="name"></a><h4>name</h4>
+
+<dl>
+<dd>Value: String</dd>
+<dd>Usage: <span style="font-family: Monospace; font-size: medium;"><strong>name</strong> = "_PropertyName_";</span></dd>
+<dd>
+<ul>
+<li>Property name to retrieve or create.</li>
+</ul>
+</dd>
+</dl>
+
+"top":#main | "back":#Syntax
+
+<a name="value"></a><h4>value</h4>
+
+<dl>
+<dd>Value: String, Integer or Boolean</dd>
+<dd>Usage: <span style="font-family: Monospace; font-size: medium;"><strong>value</strong> = 5;</span></dd>
+</dl>
+
+"top":#main | "back":#Syntax
+
+<a name="Examples"></a><h2>Examples</h2>
+
+<pre>GM_setValue("foo", "bar");</pre>
+
+"top":#main
+
+<a name="See_Also"></a><h2>See Also</h2>
+
+<ul>
+<li>"GM_getValue":gm_getvalue</li>
+<li>"GM_deleteValue":gm_deletevalue</li>
+<li>"GM_listValues":gm_listvalues</li>
+</ul>
+
+"top":#main
+
+<a name="Notes"></a><h2>Notes</h2>
+
+<ul>
+<li>Please see "this mailing list thread":http://groups.google.com/group/greasemonkey-users/t/ca5a0dfac5c5998b for details. </li>
+</ul>
+
+"top":#main
