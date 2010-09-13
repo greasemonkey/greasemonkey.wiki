@@ -1,6 +1,6 @@
 <a name="Welcome"></a><h2>Welcome</h2>
 
-Welcome to the greasemonkey wiki!  This is the "developers wiki", about development _of Greasemonkey_ itself.  If you are a user looking for support using Greasemonkey, or writing Greasemonkey scripts, please take a look at "wiki.greasespot.net":http://wiki.greasespot.net/Main_Page .
+Welcome to the greasemonkey wiki!  This is the "developers wiki", about development _of Greasemonkey_ itself.  If you are a user looking for support using Greasemonkey, or writing Greasemonkey scripts, please take a look at "userscripts.org":http://userscripts.org or "http://groups.google.com/group/greasemonkey-users":http://groups.google.com/group/greasemonkey-users.
 
 Greasemonkey has recently migrated to GitHub, and thus git as a version control system.  We're still working out how exactly we would like to organize the project, but we can say:
 
