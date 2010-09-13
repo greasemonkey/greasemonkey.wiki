@@ -1,0 +1,315 @@
+<a name="Description"></a><h2>Description</h2>
+
+This "API":greasemonkey-manual-api method provides access to the chrome-privileged "XMLHttpRequest":https://developer.mozilla.org/en/XMLHttpRequest object. This means that it *is* possible to issue requests to domains other than that of the current page.
+
+Additional reference may be found at:
+
+<ul>
+<li>"http://www.w3.org/TR/XMLHttpRequest":http://www.w3.org/TR/XMLHttpRequest/</li>
+</ul>
+
+"Examples":#Examples | "See Also":#See_Also | "Notes":#Notes
+<a name="Syntax"></a><h2>Syntax</h2>
+
+*GM_xmlhttpRequest(* _details_ *)*
+
+<dl>
+<dd>Value: Function</dd>
+<dd>Returns: undefined</dd>
+<dd>Compatibility: "Greasemonkey 0.5b+":version-history#0.5_beta</dd>
+<dd>
+<table style="border-style:solid; background:#FFFFE0;">
+<caption>_details_ Object</caption>
+<th colspan="1" style="text-align: center; background: #C90;">Properties</th>
+<th colspan="1" style="text-align: center; background: #C90;">Event Handler Callbacks</th>
+<tr>
+<td style="border: 0 !important;">"*method*":#method</td>
+<td style="border: 0 !important;">"*onload*":#onload</td>
+</tr>
+<tr>
+<td style="border: 0 !important;">"*url*":#url</td>
+<td style="border: 0 !important;">"*onreadystatechange*":#onreadystatechange</td>
+</tr>
+<tr>
+<td style="border: 0 !important;">"*headers*":#headers</td>
+<td style="border: 0 !important;">"*onerror*":#onerror</td>
+</tr>
+<tr>
+<td style="border: 0 !important;">"*overrideMimeType*":#overrideMimeType</td>
+</tr>
+<tr>
+<td style="border: 0 !important;">"*data*":#data</td>
+</tr>
+</table>
+</dd>
+<dd>All properties and event handler callbacks are optional except "method":#method and "url":#url. </dd>
+</dl>
+
+"top":#main
+
+<a name="Properties"></a><h3>Properties</h3><hr/>
+
+<a name="method"></a><h4>method</h4>
+
+<dl>
+<dd>Value: String</dd>
+<dd>Usage: <span style="font-family: Monospace; font-size: medium;"><em>details</em>.<strong>url</strong> = "<em>GET</em>" </span></dd>
+</dl>
+"top":#main | "back":#Syntax
+
+<a name="url"></a><h4>url</h4>
+
+<dl>
+<dd>Value: String</dd>
+<dd>Usage: <span style="font-family: Monospace; font-size: medium;"><em>details</em>.<strong>url</strong> = "<em>http://www.example.com/</em>";</span></dd>
+<dl>
+<dd>
+<ul>
+<li>Must be an absolute URL.</li>
+</ul>
+</dd>
+</dl>
+</dl>
+"top":#main | "back":#Syntax
+
+<a name="headers"></a><h4>headers</h4>
+
+<dl>
+<dd>Value: Object</dd>
+<dd>Usage: <span style="font-family: Monospace; font-size: medium;"><em>details</em>.<strong></strong> = { "<em>User-Agent</em>":"<em>Mozilla/5.0</em>" };</span></dd>
+<dl>
+<dd>
+<ul>
+<li>The headers property is an object which is typically used to override the default browser generated headers, also known as atoms. It should contain the atom-value pairs of the headers to send.<sup>"==[==2==]==]":#Notes_2</sup></li>
+</ul>
+</dd>
+</dl>
+</dl>
+"top":#main | "back":#Syntax
+
+<a name="overrideMimeType"></a><h4>overrideMimeType</h4>
+
+<dl>
+<dd>Value: String</dd>
+<dd>Usage: <span style="font-family: Monospace; font-size: medium;"><em>details</em>.<strong>overrideMimeType</strong> = "<em>text/html; charset=ISO-8859-1</em>";</span></dd>
+<dd>Compatibility: "Greasemonkey 0.6.8+":version-history#0.6.8</dd>
+<dl>
+<dd>
+<ul>
+<li>While each character set name may have multiple aliases defined, there may be a preferred name which can be found at "IANA":http://www.iana.org/assignments/character-sets.</li>
+</ul>
+</dd>
+</dl>
+</dl>
+"top":#main | "back":#Syntax
+
+<a name="data"></a><h4>data</h4>
+
+<dl>
+<dd>Value: String</dd>
+<dd>Usage: <span style="font-family: Monospace; font-size: medium;"><em>details</em>.<strong>data</strong> = null; <em>/==*== some code ==*==/ </em> if (<em>details</em>.<strong>data</strong>) { <em>/* some code */</em> }</span></dd>
+<dl>
+<dd>
+<ul>
+<li>Note that if the data field contains form-encoded data, you must also set the header @"Content-Type": "application/x-www-form-urlencoded"@ in the headers field.</li>
+<li><sup>"==[==1==]==":#Notes_1</sup></li>
+</ul>
+</dd>
+</dl>
+</dl>
+"top":#main | "back":#Syntax
+
+<a name="Event_Handler_Callbacks"></a><h3>Event Handler Callbacks</h3><hr/>
+
+<a name="onload"></a><h4>onload</h4>
+
+<dl>
+<dd>Usage: <span style="font-family: Monospace; font-size: medium;"><em>details</em>.<strong>onload</strong> = function (response) { <em>/* some code */</em> }; </span></dd>
+<dd>Returns: undefined, response Object</dd>
+</dl>
+"top":#main | "back":#Syntax
+
+<a name="onreadystatechange"></a><h4>onreadystatechange</h4>
+
+<dl>
+<dd>Usage: <span style="font-family: Monospace; font-size: medium;"><em>details</em>.<strong>onreadystatechange</strong> = function (response) { <em>/* some code */</em> }; </span></dd>
+<dd>Returns: undefined, response Object</dd>
+<dl>
+</dl>
+"top":#main | "back":#Syntax
+
+<a name="onerror"></a><h4>onerror</h4>
+
+<dl>
+<dd>Usage: <span style="font-family: Monospace; font-size: medium;"><em>details</em>.<strong>onerror</strong> = function (response) { <em>/* some code */</em> }; </span></dd>
+<dd>Returns: undefined, response Object</dd>
+</dl>
+"top":#main | "back":#Syntax
+
+<dl>
+<dd>
+<table style="border-style:solid; background:#FFFFE0;">
+<caption>_response_ Object</caption>
+<th colspan="4" style="text-align: center; background: #C90;">Properties</th>
+<tr>
+<td style="border: 0 !important;">"*status*":#status</td>
+<td style="border: 0 !important;">"*readyState*":#readyState</td>
+<td style="border: 0 !important;">"*responseText*":#responseText</td>
+<td style="border: 0 !important;">"*finalUrl*":#finalUrl</td>
+</tr>
+<tr>
+<td style="border: 0 !important;">"*statusText*":#statusText</td>
+<td style="border: 0 !important;"></td>
+<td style="border: 0 !important;">"*responseHeaders*":#responseHeaders</td>
+</tr>
+</table>
+</dd>
+<dd>
+<ul>
+<li>Note: there is no @responseXML@ property, contrary to what people used to @XMLHttpRequest@ might expect. This is due to security restrictions imposed on the XMLDocument created in the privileged GM core context. One can easily create its own XMLDocument out of @responseText@ using a @DOMParser@ (see "examples":#Examples below).</li>
+</ul>
+</dd>
+</dl>
+
+"top":#main
+
+<a name="Properties"></a><h3>Properties</h3><hr/>
+
+<a name="status"></a><h4>status</h4>
+
+<dl>
+<dd>Value: Number</dd>
+<dd>Usage: <span style="font-family: Monospace; font-size: medium;">if (<em>response</em>.<strong>status</strong> == 200) { <em>/* some code */</em> }</span></dd>
+</dl>
+"top":#main | "back":#Event_Handler_Callbacks
+
+<a name="statusText"></a><h4>statusText</h4>
+
+<dl>
+<dd>Value: String</dd>
+<dd>Usage: <span style="font-family: Monospace; font-size: medium;">if (<em>response</em>.<strong>statusText</strong> == "<em>OK</em>) { <em>/* some code */</em> }</span></dd>
+</dl>
+"top":#main | "back":#Event_Handler_Callbacks
+
+<a name="readyState"></a><h4>readyState</h4>
+
+<dl>
+<dd>Value: </dd>
+<dd>Usage: <span style="font-family: Monospace; font-size: medium;">if (<em>response</em>.<strong>readyState</strong> == 4) { <em>/* some code */</em> }</span></dd>
+</dl>
+"top":#main | "back":#Event_Handler_Callbacks
+
+<a name="responseText"></a><h4>responseText</h4>
+
+<dl>
+<dd>Value: String</dd>
+<dd>Usage: <span style="font-family: Monospace; font-size: medium;">alert (<em>response</em>.<strong>responseText</strong>);</span></dd>
+</dl>
+"top":#main | "back":#Event_Handler_Callbacks
+
+<a name="responseHeaders"></a><h4>responseHeaders</h4>
+
+<dl>
+<dd>Value: String</dd>
+<dd>Usage: <span style="font-family: Monospace; font-size: medium;">if (<em>response</em>.<strong>responseHeaders</strong> { <em>/* some code */</em> }</span></dd>
+<dd>
+<ul>
+<li>The @responseHeaders@ is the string representation of response headers returned by @XMLHTTPRequest.getAllResponseHeaders()@. </li>
+</ul>
+</dd>
+</dl>
+"top":#main | "back":#Event_Handler_Callbacks
+
+<a name="finalUrl"></a><h4>finalUrl</h4>
+
+<dl>
+<dd>Value: String</dd>
+<dd>Compatibility: "Greasemonkey 0.8.0+":version-history#0.8.20080609.0</dd>
+<dd>Usage: <span style="font-family: Monospace; font-size: medium;">if (<em>response</em>.<strong>finalUrl</strong> { <em>/* some code */</em> }</span></dd>
+</dl>
+"top":#main | "back":#Event_Handler_Callbacks
+
+<a name="Examples"></a><h2>Examples</h2>
+
+"GET Request":#GET_request | "POST request":#POST_request | "HEAD request":#HEAD_request
+
+<a name="GET_request"></a><h3>GET request</h3>
+
+<pre>GM_xmlhttpRequest({
+  method: "GET",
+  url: "http://www.example.net/",
+  headers: {
+    "User-Agent": "Mozilla/5.0",    // If not specified, navigator.userAgent will be used.
+    "Accept": "text/xml"            // If not specified, browser defaults will be used.
+  },
+  onload: function(response) {
+    // Inject responseXML into existing Object if not present
+    if (!response.responseXML)
+      response.responseXML =
+        new DOMParser().parseFromString(response.responseText, "text/xml");
+
+    GM_log([
+      response.status,
+      response.statusText,
+      response.readyState,
+      response.responseHeaders,
+      response.responseText,
+      response.finalUrl,
+      response.responseXML
+    ].join("\n"));
+  }
+});</pre>
+
+"top":#main | "back":#Examples
+
+<a name="POST_request"></a><h3>POST request</h3>
+
+<pre>GM_xmlhttpRequest({
+  method: "POST",
+  url: "http://www.example.net/login",
+  data: "username=johndoe&password=xyz123",
+  headers: {
+    "Content-Type": "application/x-www-form-urlencoded"
+  },
+  onload: function(response) {
+    if (response.responseText.indexOf("Logged in as") > -1)
+      location.href = "http://www.example.net/dashboard";
+  }
+});</pre>
+
+"top":#main | "back":#Examples
+
+<a name="HEAD_request"></a><h3>HEAD request</h3>
+
+<pre>GM_xmlhttpRequest({
+  url: "http://www.example.com",
+  method: "HEAD",
+  onload: function(response) {
+    GM_log(response.responseHeaders);
+  }
+});</pre>
+
+"top":#main | "back":#Examples
+
+<a name="See_Also"></a><h2>See Also</h2>
+
+"top":#main
+
+<a name="Notes"></a><h2>Notes</h2>
+<a name="Notes_1"></a><sup>1</sup> Some users have reported problems with international character sets. See these mailing list threads:
+
+<ul>
+<li>"http://www.mozdev.org/pipermail/greasemonkey/2006-June/008785.html":http://www.mozdev.org/pipermail/greasemonkey/2006-June/008785.html</li>
+<li>"http://www.mozdev.org/pipermail/greasemonkey/2006-April/008064.html":http://www.mozdev.org/pipermail/greasemonkey/2006-April/008064.html</li>
+</ul>
+
+*RESOLVED* Greasemonkey exposed the "overrideMimeType":#overrideMimeType method to allow changing of the desired charset.
+
+<a name="Notes_2"></a><sup>2</sup> Some header atoms may not actually work through GM_xmlhttpRequest. The Referer atom is one that is known to be recognized but appears to be content filtered by the browser. This may be due to security restrictions to keep user scripts from doing unsafe things.
+
+<ul>
+<li>"http://groups.google.com/group/greasemonkey-dev/browse_thread/thread/77c94cc17c6b2669":http://groups.google.com/group/greasemonkey-dev/browse_thread/thread/77c94cc17c6b2669</li>
+<li>"http://userscripts.org/forums/1/topics/1302":http://userscripts.org/forums/1/topics/1302</li>
+</ul>
+
+"top":#main
