@@ -1,5 +1,9 @@
 %{color:red;font-size:1.5em}This document is a draft!  Please be careful.%
 
+h1. Control
+
+Greasemonkey is a user script manager.  User scripts are intended to put the user in control of their browsing experience.  Web publishers should not be able to prevent a user script from running, interfere with its operation, or even detect its operation.  (Within reasonable and practical limitations.)
+
 h1. Availability
 
 We want user scripting to be universally available.  This comes in a variety of ways.
