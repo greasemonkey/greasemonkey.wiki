@@ -4,6 +4,7 @@ As the name implies, this is a "whiteboard" or brainstorming area for ideas on h
 
 * Dependency resolving.
 * Do not treat a <tt>text/html</tt> page as a user script. (Is this breaking?)
+* A GM_ API to provide access to a SQLite database.
 
 <h1>Breaking Changes</h1>
 
