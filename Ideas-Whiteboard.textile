@@ -10,7 +10,7 @@ As the name implies, this is a "whiteboard" or brainstorming area for ideas on h
 * A GM_ API to provide access to a SQLite database.
 * Script updating, something like how extensions can update.
 * Make script management console itself greasemonkeyable?
-* Add @content-type based @include
+* Add @content-type based @include-esque metadata imperative
 ** ...with a default that has the DOM/BOM most user scripts expect (some text/html variant?)
 ** ...and potentially make Greasemonkeying image/* content types possible
 
