@@ -19,7 +19,9 @@ As the name implies, this is a "whiteboard" or brainstorming area for ideas on h
 <h1>Breaking Changes</h1>
 
 * Run user scripts <em>in the page</em> by default, implement a "broker" model, granting a very specific and limited access to the privileged sandbox providing (i.e.) GM_xmlhttpRequest().
-* Implement some sort of "@match":http://groups.google.com/group/greasemonkey-dev/msg/f3acf7a809365c0a?hl=en metadata imperative, to replace @include/@exclude.
+** Let user scripts have more than one part, and a metadata imperative says whether each part runs in the sandbox, or on the page.
+*** Even let separate parts have separate @includes?
+* Implement some sort of "@match":http://groups.google.com/group/greasemonkey-dev/msg/f3acf7a809365c0a?hl=en metadata imperative, to replace ==@include/@exclude==.
 * Let scripts run against the "real" window, with no XPCNativeWrappers or other security-focused hindrances.
 * Require scripts to have an @id (exactly like Firefox extensions), do not identify them by namespace + name.
 * Create a new unified (across platforms) "user script API" interface, remove all the GM_xyz functions.
@@ -27,4 +29,6 @@ As the name implies, this is a "whiteboard" or brainstorming area for ideas on h
 ** The file on disk is authoritative.
 *** Includes and Excludes would disappear from the UI (only experts change them, and having them in both places is why this is hard/impossible now.)
 ** Changes to the file metadata are mirrored immediately in the UI.
-** Problem: @resource/@require changes.
+** Problem: keeping ==@resource/@require== changes in sync.
+* By default, provide no privileged APIs, require (i.e.) a "@grant GM_xmlhttpRequest" in order to get it.
+* Come up with a shared, platform-agnostic, set of privileged APIs to provide, without the (greasemonkey specific) GM_ prefix, for example.
