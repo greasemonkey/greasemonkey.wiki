@@ -2,6 +2,7 @@
 
 Welcome to the greasemonkey wiki!  This is the "developers wiki", about development _of Greasemonkey_ itself.  If you are a user looking for support using Greasemonkey, or writing Greasemonkey scripts, please take a look at:
 * "userscripts.org":http://userscripts.org/ for scripts
+* the "http://wiki.greasespot.net/":user support wiki for documentation and reference
 * the "greasemonkey-users":http://groups.google.com/group/greasemonkey-users mailing list for questions that still aren't answered
 
 Greasemonkey has recently migrated to GitHub, and thus git as a version control system.  We're still working out how exactly we would like to organize the project, but we can say:
