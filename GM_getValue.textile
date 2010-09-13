@@ -1,0 +1,80 @@
+<a name="Description"></a><h2>Description</h2>
+
+This "API":greasemonkey-manual-api method retrieves a value that was set with "GM_setValue":gm_setvalue. If nothing was set and a default value is passed, it returns that default. Failing that, it returns undefined.
+
+Values are saved in the "Firefox preferences":https://developer.mozilla.org/en/Code_snippets:Preferences back end and can be manually changed by typing "about:config":http://kb.mozillazine.org/About:config in the address bar and searching for the preference name @greasemonkey.scriptvals.namespace/name.foo@.
+
+"Examples":#Examples | "See Also":#See_Also | "Notes":#Notes
+
+<a name="Syntax"></a><h2>Syntax</h2>
+
+*GM_getValue(* _name_, _default_ *)*
+
+<dl>
+<dd>Value: Function</dd>
+<dd>Returns: String, Integer, Boolean, undefined and null</dd>
+<dd>Compatibility: "Greasemonkey 0.3b+":version-history#0.3_beta</dd>
+<dd>
+<table style="border-style:solid; background:#FFFFE0;">
+<caption>Parameters</caption>
+<th colspan="2" style="text-align: center; background: #C90;">Properties</th>
+<tr>
+<td style="border: 0 !important;">"**name**":#name</td>
+<td style="border: 0 !important;">"**default**":#default</td>
+</tr>
+</table>
+</dd>
+<dd>All properties are optional except "name":#name.</dd>
+</dl>
+
+"top":#main
+
+<a name="Properties"></a><h3>Properties</h3><hr/>
+
+<a name="name"></a><h4>name</h4>
+
+<dl>
+<dd>Value: String</dd>
+<dd>Usage: <span style="font-family: Monospace; font-size: medium;"><strong>name</strong> = "_PropertyName_";</span></dd>
+<dd>
+<ul>
+<li>Property name to retrieve.</li>
+</ul>
+</dd>
+</dl>
+
+"top":#main | "back":#Syntax
+
+<a name="default"></a><h4>default</h4>
+
+<dl>
+<dd>Value: String, Integer or Boolean</dd>
+<dd>Usage: <span style="font-family: Monospace; font-size: medium;"><strong>default</strong> = 5;</span></dd>
+<dd>
+<ul>
+<li>If "name":#name is not found, then use this property to return a "default":#default value. If "default":#default is omitted JavaScript @undefined@ is returned.</li>
+</ul>
+</dd>
+</dl>
+
+"top":#main | "back":#Syntax
+
+<a name="Examples"></a><h2>Examples</h2>
+
+<pre>GM_log(GM_getValue("foo"));</pre>
+
+"top":#main
+
+<a name="See_Also"></a><h2>See Also</h2>
+
+<ul>
+<li>"GM_setValue":gm_setvalue</li>
+<li>"GM_deleteValue":gm_deletevalue</li>
+<li>"GM_listValues":gm_listvalues</li>
+</ul>
+
+"top":#main
+
+<a name="Notes"></a><h2>Notes</h2>
+
+"top":#main
