@@ -3,8 +3,12 @@ As the name implies, this is a "whiteboard" or brainstorming area for ideas on h
 <h1>Progressive Changes</h1>
 
 * Dependency resolving.
+** Automatic installing of depended-upon scripts.
+** "I must run before" / "I must run after" dependencies.
+* Cross-script communication.
 * Do not treat a <tt>text/html</tt> page as a user script. (Is this breaking?)
 * A GM_ API to provide access to a SQLite database.
+* Script updating, something like how extensions can update.
 
 <h1>Breaking Changes</h1>
 
