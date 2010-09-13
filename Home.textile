@@ -1,1 +1,7 @@
-Welcome to the greasemonkey-fullhist wiki!
+Welcome to the greasemonkey wiki!
+
+Greasemonkey has recently migrated to GitHub, and thus git as a version control system.  We're still working out how exactly we would like to organize the project, but we can say:
+
+Create a "github fork":http://github.com/greasemonkey/greasemonkey/fork of the code, and make whatever changes you like.  If we also like those changes, we can easily incorporate them into the official Greasemonkey extension.
+
+Which changes will we like?  If it's a properly logged "issue":http://github.com/greasemonkey/greasemonkey/issues then it's quite likely.  Otherwise, it might be a good idea to collaborate with us via the "greasemonkey-dev":http://groups.google.com/group/greasemonkey-dev mailing list.
