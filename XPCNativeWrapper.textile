@@ -1,0 +1,135 @@
+"Overview":#Overview | "Limitations / Problems":#Limitations_.2F_Problems
+
+<a name="Overview"></a><h2>Overview</h2>
+
+"wrappedJSObject":#wrappedJSObject | "Security":#Security
+
+Most all objects on a target web page that a user script sees are wrapped in "XPCNativeWrapper":http://developer.mozilla.org/en/XPCNativeWrapper. The reason for this is so that a script can change the properties of an object _(actually the wrapper)_ without any JavaScript on the target page being able to see it. Mostly the wrapping is "transparent" - wrapped and unwrapped objects seem to  behave the same because the wrapping object passes methods to the wrapped object, though there are some some exceptions.
+
+"top":#main
+
+<a name="wrappedJSObject"></a><h3>wrappedJSObject</h3>
+
+For a script to access the real underlying object there is the method
+
+<pre>var realObj = wrappedObj.wrappedJSObject;</pre>
+
+<div style="border: 3px dotted ; margin: 1em; padding: 0.5em; color: red; font-size: 1.2em; text-align: center;">
+<p>*Be very careful when using the wrappedJSObject property.*<br/>It is just as dangerous as [[unsafeWindow]] is.</p>
+</div>
+
+"top":#main | "back":#Overview
+
+<a name="Security"></a><h3>Security</h3>
+Related to [[security]].
+
+* "http://kb.mozillazine.org/XPCNativeWrapper":http://kb.mozillazine.org/XPCNativeWrapper
+* "http://developer.mozilla.org/en/XPCNativeWrapper":http://developer.mozilla.org/en/XPCNativeWrapper
+
+"top":#main | "back":#Overview
+
+<a name="Limitations_.2F_Problems"></a><h2>Limitations / Problems</h2>
+
+"Expando Properties":#Expando_Properties | "for ... in on HTMLCollections":#for_..._in_on_HTMLCollections | "Named Items":#Named_Items | "Event Handlers":#Event_Handlers
+
+<a name="Expando_Properties"></a><h3>Expando Properties</h3>
+
+"Expando Properties":Expando-Properties do not work on XPCNativeWrappers. This means that, for example, this will not work:
+
+<pre>var el = document.createElement("a");
+el.onclick = "alert('Error'); return false;";</pre>
+
+Instead, use "setAttribute":http://developer.mozilla.org/en/DOM:element.setAttribute and "addEventListener":http://developer.mozilla.org/en/DOM:element.addEventListener methods. Note the use of the "preventDefault":http://developer.mozilla.org/en/DOM:event.preventDefault method to emulate the _"return false"_ behavior above.
+
+addEventListener example:
+
+<pre>function showTheError(event) {
+  event.preventDefault();
+
+  /* some code */
+}
+var el = document.createElement("a");
+el.addEventListener("click", showTheError, false);</pre>
+
+setAttribute example:
+
+<pre>var el = document.createElement("a");
+el.setAttribute("onclick", "alert('Error'); return false;");</pre>
+
+This applies to any element, not just new ones you create _(those references from @createElement@ and those from @getElementById@ et al)_, and any event handler, not just onclick.
+
+"top":#main | "back":#Limitations_.2F_Problems
+
+<a name="for_..._in_on_HTMLCollections"></a><h3>for ... in on HTMLCollections</h3>
+
+DOM methods like @getElementsByTagName@ return a @HTMLCollection@.
+
+<pre>var arInputs = document.getElementsByTagName("input");
+
+for (var elmInput in arInputs) {
+
+  /* some code */
+}</pre>
+
+Instead use this...
+
+<pre>var arInputs = document.getElementsByTagName("input");
+
+var elmInput;
+for (var i = arInputs.length - 1; i >= 0; --i) {
+  elmInput = arInputs[i];
+
+  /* some code */
+}
+</pre>
+
+or
+
+<pre>var arInputs = document.getElementsByTagName("input");
+
+for each(var elmInput in arInputs) {
+  /* some code */
+}</pre>
+
+"top":#main | "back":#Limitations_.2F_Problems
+
+<a name="Named_Items"></a><h3>Named Items</h3>
+
+Items like frames, form elements, and so on can be referenced by name in normal JavaScript.
+XPCNativeWrappers cannot reference items by name.  Use the @namedItem@ method.
+
+With a @<input name="foo">@ in the form:
+
+<pre>form.foo;</pre>
+
+Instead use this...
+
+<pre>form.elements.namedItem("foo");</pre>
+
+The same goes for frames:
+
+<pre>window.framename;</pre>
+
+Instead use this...
+
+<pre>window.frames["framename"];</pre>
+
+"top":#main | "back":#Limitations_.2F_Problems
+
+<a name="Event_Handlers"></a><h3>Event Handlers</h3>
+
+Normal JavaScript can access an element's event handlers with code like:
+
+<pre>element.onclick = myClickHandler;</pre>
+or
+<pre>element.onclick = "myClickHandler(this)";</pre>
+
+This does not work on XPCNativeWrappers; it will result in a @Component not available@ error in the JavaScript console.  Instead, use @addEventListener@ :
+
+<pre>element.addEventListener("click", myClickHandler, false);</pre>
+
+Any Greasemonkey script written before version 0.5 was released in mid-2005 may need updating to use addEventListener.
+
+* "https://developer.mozilla.org/En/DOM/Element.addEventListener":https://developer.mozilla.org/En/DOM/Element.addEventListener
+
+"top":#main | "back":#Limitations_.2F_Problems
