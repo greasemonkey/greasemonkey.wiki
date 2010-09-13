@@ -1,0 +1,23 @@
+<a name="Description"></a><h2>Description</h2>
+
+The code in a Greasemonkey user script gets invoked when the @DOMContentLoaded@ event fires. It is a "DOM event":http://developer.mozilla.org/en/DOM:event implemented by Mozilla, similar to "window.onload":http://developer.mozilla.org/en/DOM:window.onload. However, since it waits only for the "DOM":http://developer.mozilla.org/en/DOM to load, instead of the entire page _(including images, style sheets, and etc.)_ it happens sooner.
+
+The @DOMContentLoaded@ event does not fire for non-text content types such as images.
+
+"Flicker":#Flicker | "Workaround":#Workaround
+
+<a name="Flicker"></a><h2>Flicker</h2>
+
+Although it happens sooner than the @Load@ event _(@onload@)_, there is still a delay between when the page starts loading and when this event fires. This delay is the amount of time that it takes for the HTML content of the page itself to load.
+
+Greasemonkey injects "user scripts":user-script at @DOMContentLoaded@ time. Thus, there is a period of time when the page is loading, and may be showing on screen, before Greasemonkey has injected into the page. This delay is often known as *flicker*, where the page appears to load, then changes after a _(usually)_ short delay.
+
+"top":#main
+
+<a name="Workaround"></a><h2>Workaround</h2>
+
+Generally, flicker is a problem that should be ignored. If, however, a script author decides that it must be avoided there is at least one technique.
+
+Using a combination of "userContent.css":http://kb.mozillazine.org/UserContent.css and "==@==-moz-document()":http://developer.mozilla.org/en/CSS:%40-moz-document rules, the page can be hidden completely. The Greasemonkey script would then be crafted to undo this CSS rule, after altering it, thereby never showing the page in its pre-greased state.
+
+"top":#main
