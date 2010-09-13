@@ -1,0 +1,48 @@
+"User scripts":User-scripts specify include and exclude rules in the "Metadata Block":Greasemonkey-Manual-Metadata-Block.
+
+*The script will execute if it matches any include rule, as long as it does not match an exclude rule.*
+
+The rules are URLs, which can have a "wildcard" asterisk (==*==), which matches any string including the empty string. For example: @http://www.example.com/foo/*@ will match @http://www.example.com/foo/bar@ and @http://www.example.com/foo/@, but not @http://www.example.com/baz/@. A rule can have several wildcards or none, in which case the rule must match the entire URL exactly. Exclude rules look the same, and prevent the script from being executed. An example:
+
+ <pre>// ==UserScript==
+ // @include     http://www.example.com/foo/*
+ // @include     http://www.example.org/*.bar
+ // @exclude     http://www.example.com/foo/baz
+ // ==/UserScript==</pre>
+
+If no include rule is provided, <code>@include *</code> is assumed. That is, every URL will be matched within the allowed "Greaseable schemes":#Greaseable_schemes .
+
+"top":#main
+
+<a name="Greaseable_schemes"></a><h2>Greaseable schemes</h2>
+
+Greasemonkey scripts do not apply to all content that Firefox can present. The following is currently allowable with exceptions notated.
+
+"General":#http | "file:":#file | "about:":#about
+
+<a name="http"></a><h3>http:</h3>
+
+<a name="https"></a><h3>https:</h3>
+
+<a name="ftp"></a><h3>ftp:</h3>
+
+<a name="data"></a><h3>data:</h3>
+
+"top":#main | "back":#Greaseable_schemes
+
+<a name="file"></a><h3>file:</h3>
+
+<dl><dd>Only if @greasemonkey.fileIsGreaseable@ is set to @true@ in "about:config":http://kb.mozillazine.org/About:config .</dl></dd>
+
+"top":#main | "back":#Greaseable_schemes
+
+<a name="about"></a><h3>about:</h3>
+<dl><dd>Only if @greasemonkey.aboutIsGreaseable@ is set to @true@ in "about:config":http://kb.mozillazine.org/About:config .  about:blank is always allowed.</dd></dl>
+
+"top":#main | "back":#Greaseable_schemes
+
+<a name="Magic_TLD"></a><h2>Magic TLD</h2>
+
+The only special syntax besides the wildcard is .tld. An include such as @http://www.example.tld/*@ will match any top level domain, such as @www.example.com@, @www.example.org@, @www.example.co.uk@, and so on. One must be careful with this, to not accidentally leak data to a site that they did not mean to match. This list of TLDs includes a myriad of dual-segment TLDs _(such as ca.us, aeroport.fr and kyoto.jp)_, beside the plain country or category codes _(com, jp, se)_.  For a full list see the "Magic TLD":Magic-TLD page.
+
+"top":#main
