@@ -1,0 +1,19 @@
+Greasemonkey is a "user script":user-script manager.
+It is an "extension":http://developer.mozilla.org/en/Extensions for the "Mozilla":http://www.mozilla.com/ "Firefox":http://www.mozilla.com/firefox/ web browser.
+
+The original author of Greasemonkey, Aaron Boodman, said this about its creation:
+
+<blockquote>Greasemonkey was heavily inspired by Adrian Holovaty's "site-specific extension for All Music Guide":http://holovaty.com/blog/archive/2004/07/19/2210 and the conversation which ensued after he published it.  There were tons of sites I wanted to create SSE's for, but fully-fledged Firefox extensions proved too cumbersome. I wanted it to be as easy to create an SSE as it is to write DHTML.</blockquote>
+
+<a name="See_Also"></a><h2>See Also</h2>
+
+<ul>
+<li>"Version history":version-history</li>
+</ul>
+
+<a name="External_links"></a><h2>External links</h2>
+
+<ul>
+<li>"Wikipedia Greasemonkey":http://en.wikipedia.org/wiki/Greasemonkey</li>
+<li>"Personal blog of Anthony Lieuallen":http://www.greasespot.net/</li>
+</ul>
