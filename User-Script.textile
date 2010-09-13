@@ -1,0 +1,5 @@
+*User scripts*, or *userscripts*, are scripts that make on-the-fly changes to specific web pages on the client side <em>(in the browser or a proxy server)</em>, typically to change their appearance or to add or modify functionality.
+
+User scripts for "Greasemonkey":greasemonkey and Greasemonkey-compatible alternatives are written in "JavaScript":http://developer.mozilla.org/en/JavaScript.
+
+For tools other than Greasemonkey that apply user scripts to web sites, see "Cross-Browser Userscripting":cross-browser-userscripting and "Wikipedia":http://en.wikipedia.org/wiki/Greasemonkey#Greasemonkey_compatibility_and_equivalents_for_other_browsers.
