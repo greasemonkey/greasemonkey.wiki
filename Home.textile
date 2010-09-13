@@ -1,3 +1,5 @@
+<a name="Welcome"></a><h2>Welcome</h2>
+
 Welcome to the greasemonkey wiki!
 
 Greasemonkey has recently migrated to GitHub, and thus git as a version control system.  We're still working out how exactly we would like to organize the project, but we can say:
@@ -5,3 +7,7 @@ Greasemonkey has recently migrated to GitHub, and thus git as a version control 
 Create a "github fork":http://github.com/greasemonkey/greasemonkey/fork of the code, and make whatever changes you like.  If we also like those changes, we can easily incorporate them into the official Greasemonkey extension.
 
 Which changes will we like?  If it's a properly logged "issue":http://github.com/greasemonkey/greasemonkey/issues then it's quite likely.  Otherwise, it might be a good idea to collaborate with us via the "greasemonkey-dev":http://groups.google.com/group/greasemonkey-dev mailing list.
+
+<a name="Distributed_SCM_Wiki"></a><h2>Distributed SCM Wiki</h2>
+
+This is how a Distributed SCM Wiki model is done on GitHub.  In the lower corner of each page is the Current version and who is contributing what and when.  When used in combination with the RSS feed for the Wiki, it is possible to monitor "Maintainer Changes" while still allowing other contributors and forks to grab a current copy of the documentation for use in individual forks.  Thus addressing issue "#1039":http://github.com/greasemonkey/greasemonkey/issues/closed/#issue/1039.  While improvements can still be made the base core has been added.
