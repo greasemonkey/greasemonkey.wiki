@@ -1,0 +1,62 @@
+p<. "&laquo; previous":greasemonkey-manual-installing-scripts
+
+<a name="The_Dialog"></a><a name="Description"></a><h2>The Dialog</h2>
+
+<a href="http://s3.amazonaws.com/uso_ss/3271/large.png"><img style="float: left; padding-right: 0.5em; padding-bottom: 0.5em;" alt="Manage Dialog" title="Greasemonkey Manage Dialog" src="http://s3.amazonaws.com/uso_ss/3271/medium.png"/></a>
+
+Here is a screenshot of the "Greasemonkey":greasemonkey manage dialog. This is the interface that is used to control the user scripts that have been installed.
+
+This dialog can be resized by grabbing the outside edges of the dialog and dragging it to a suitable, user preferred size.
+
+Changes to script management in this dialog are effective once the individual "action":#Actions is complete. Each browser page will need to be reloaded for these changes to be effective.
+
+<a name="Actions"></a><h2 style="clear: left;">Actions</h2>
+
+"Opening":#Opening | "Selecting":#Selecting | "Reordering":#Reordering | "Filtering":#Filtering | "Enabling":#Enabling | "Editing":#Editing | "Uninstalling":#Uninstalling
+
+<a name="Opening_the_Dialog"></a><a name="Opening"></a><h3>Opening</h3>
+
+It is important to know how to open the Manage User Scripts dialog.  This can be achieved in several ways:
+
+* It can be found by clicking in the menu bar of Firefox under "Tools":http://support.mozilla.com/kb/Menu+Reference#Tools &rarr; Greasemonkey &rarr; Manage User Scripts...
+* The same menu item may be found in the "monkey menu":greasemonkey-manual-monkey-menu.
+
+"top":#main | "back":#Description
+
+<a name="Selecting"></a><h3>Selecting</h3>
+
+Selecting any script will display its name and description on the right, as well as the set of "include and exclude rules":include-and-exclude-rules that apply to that script. Any script that is enabled will be shown in black text, while those that are disabled will appear in grey. Select the script and check or uncheck the enabled box below the list to control whether it is currently enabled or disabled.
+
+"top":#main | "back":#Description
+
+<a name="Reordering"></a><h3>Reordering</h3>
+
+Changing the order of execution of a script can be achieved by Dragging and dropping a script into a different position in the left pane. Scripts higher up execute first and conversely scripts lower execute last.
+
+"top":#main | "back":#Description
+
+<a name="Filtering"></a><h3>Filtering</h3>
+
+Here a user can add, edit or remove existing "include and exclude rules":include-and-exclude-rules for the currently selected script.
+
+"top":#main | "back":#Description
+
+<a name="Enabling"></a><h3>Enabling</h3>
+
+Each selected user script can be disabled or enabled by toggling the "Enabled" checkbox.
+
+"top":#main | "back":#Description
+
+<a name="Editing"></a><h3>Editing</h3>
+
+Beside the enabled checkbox is the edit button. Click this button to "edit":greasemonkey-manual-editing the currently selected script, by launching the text editor on the installed file. The first time that a user edits a script like this, Greasemonkey will open a browse dialog to allow choosing of which text editor to use. If a user is having trouble with this button, they should read the appropriate section of the "FAQ":faq#How_do_I_edit_a_script_I.27m_working_on.3F.
+
+"top":#main | "back":#Description
+
+<a name="Uninstalling"></a><h3>Uninstalling</h3>
+
+Beside the edit button is the uninstall button. This is the way to remove any script that has been installed. To the right of the uninstall button is the checkbox that controls what happens to the saved preferences of scripts that are removed. Greasemonkey provides a mechanism for user scripts to store values, similar to cookies for web pages. Checking this box will make these stored values be removed along with the script. _(Leaving the box un-checked will keep the values around, but unused. This may be useful if the user expects to install the same script again in the future.)_
+
+"top":#main | "back":#Description
+
+p>. "next &raquo;":greasemonkey-manual-monkey-menu
