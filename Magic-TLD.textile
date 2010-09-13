@@ -1,0 +1,562 @@
+When writing "include and exclude rules":include-and-exclude-rules in the "metadata block":greasemonkey-manual-metadata-block of a Greasemonkey script, using the magic syntax .tld in place of a specific "top-level domain":http://en.wikipedia.org/wiki/Top-level_domain will match against any top-level domain.  Greasemonkey uses a list of top-level domains when this special case is invoked.  This list of tld's includes global tld's _(aka gTLDs)_ eg. .com, .org, country-specific tld's _(aka ccTLDs)_ eg. uk, jp and a large list of two-level domains designed to capture  country specific domain-name conventions eg. .co.uk, .org.uk.   In addition, Greasemonkey also has specific rules for "us":#us intended to match US state bodies, counties and cities and a few strange special cases _(eg. "demon.co.uk":#uk)_.
+
+*Note: Since there are so many tlds it is possible that a malicious party could register a domain in order to steal information from your script.  Never use the .tld magic syntax on scripts that deal with private information.*
+
+<a name="Top-level_domains"></a><h2>Top-level domains</h2>
+<a name="Global_TLDs"></a><h3>Global TLDs</h3>
+
+"museum":#museum, "travel":#travel, "aero":#aero, "arpa":#arpa, "coop":#coop, "info":#info, "jobs":#jobs, "name":#name, "nvus":#nvus, "biz":#biz, "com":#com, "edu":#edu, "gov":#gov, "int":#int, "mil":#mil, "net":#net, "org":#org, "pro":#pro, "xxx":#xxx
+_(19 Global tlds)_
+
+<a name="Country_TLDs"></a><h3>Country TLDs</h3>
+
+"ac":#ac, "ad":#ad, "ae":#ae, "af":#af, "ag":#ag, "ai":#ai, "ak":#ak, "al":#al, "am":#am, "an":#an, "ao":#ao, "aq":#aq, "ar":#ar, "as":#as, "at":#at, "au":#au, "aw":#aw, "ax":#ax, "az":#az, "ba":#ba, "bb":#bb, "bd":#bd, "be":#be, "bf":#bf, "bg":#bg, "bh":#bh, "bi":#bi, "bj":#bj, "bm":#bm, "bn":#bn, "bo":#bo, "br":#br, "bs":#bs, "bt":#bt, "bv":#bv, "bw":#bw, "by":#by, "bz":#bz, "ca":#ca, "cc":#cc, "cd":#cd, "cf":#cf, "cg":#cg, "ch":#ch, "ci":#ci, "ck":#ck, "cl":#cl, "cm":#cm, "cn":#cn, "co":#co, "cr":#cr, "cs":#cs, "ct":#ct, "cu":#cu, "cv":#cv, "cx":#cx, "cy":#cy, "cz":#cz, "dc":#dc, "de":#de, "dj":#dj, "dk":#dk, "dm":#dm, "do":#do, "dz":#dz, "ec":#ec, "ee":#ee, "eg":#eg, "eh":#eh, "er":#er, "es":#es, "et":#et, "eu":#eu, "fi":#fi, "fj":#fj, "fk":#fk, "fl":#fl, "fm":#fm, "fo":#fo, "fr":#fr, "ga":#ga, "gb":#gb, "gd":#gd, "ge":#ge, "gf":#gf, "gg":#gg, "gh":#gh, "gi":#gi, "gl":#gl, "gm":#gm, "gn":#gn, "gp":#gp, "gq":#gq, "gr":#gr, "gs":#gs, "gt":#gt, "gu":#gu, "gw":#gw, "gy":#gy, "hi":#hi, "hk":#hk, "hm":#hm, "hn":#hn, "hr":#hr, "ht":#ht, "hu":#hu, "ia":#ia, "id":#id, "ie":#ie, "il":#il, "im":#im, "in":#in, "io":#io, "iq":#iq, "ir":#ir, "is":#is, "it":#it, "je":#je, "jm":#jm, "jo":#jo, "jp":#jp, "ke":#ke, "kg":#kg, "kh":#kh, "ki":#ki, "km":#km, "kn":#kn, "kp":#kp, "kr":#kr, "ks":#ks, "kw":#kw, "ky":#ky, "kz":#kz, "la":#la, "lb":#lb, "lc":#lc, "li":#li, "lk":#lk, "lr":#lr, "ls":#ls, "lt":#lt, "lu":#lu, "lv":#lv, "ly":#ly, "ma":#ma, "mc":#mc, "md":#md, "me":#me, "mg":#mg, "mh":#mh, "mi":#mi, "mk":#mk, "ml":#ml, "mm":#mm, "mn":#mn, "mo":#mo, "mp":#mp, "mq":#mq, "mr":#mr, "ms":#ms, "mt":#mt, "mu":#mu, "mv":#mv, "mw":#mw, "mx":#mx, "my":#my, "mz":#mz, "na":#na, "nc":#nc, "nd":#nd, "ne":#ne, "nf":#nf, "ng":#ng, "nh":#nh, "ni":#ni, "nj":#nj, "nl":#nl, "nm":#nm, "no":#no, "np":#np, "nr":#nr, "nu":#nu, "ny":#ny, "nz":#nz, "oh":#oh, "ok":#ok, "om":#om, "or":#or, "pa":#pa, "pe":#pe, "pf":#pf, "pg":#pg, "ph":#ph, "pk":#pk, "pl":#pl, "pm":#pm, "pn":#pn, "pr":#pr, "ps":#ps, "pt":#pt, "pw":#pw, "py":#py, "qa":#qa, "re":#re, "ri":#ri, "ro":#ro, "ru":#ru, "rw":#rw, "sa":#sa, "sb":#sb, "sc":#sc, "sc":#sc, "sd":#sd, "se":#se, "sg":#sg, "sh":#sh, "si":#si, "sj":#sj, "sk":#sk, "sl":#sl, "sm":#sm, "sn":#sn, "so":#so, "sr":#sr, "st":#st, "su":#su, "sv":#sv, "sy":#sy, "sz":#sz, "tc":#tc, "td":#td, "tf":#tf, "tg":#tg, "th":#th, "tj":#tj, "tk":#tk, "tl":#tl, "tm":#tm, "tn":#tn, "to":#to, "tp":#tp, "tr":#tr, "tt":#tt, "tv":#tv, "tw":#tw, "tx":#tx, "tz":#tz, "ua":#ua, "ug":#ug, "uk":#uk, "um":#um, "us":#us, "ut":#ut, "uy":#uy, "uz":#uz, "va":#va, "vc":#vc, "ve":#ve, "vg":#vg, "vi":#vi, "vn":#vn, "vt":#vt, "vu":#vu, "wa":#wa, "wf":#wf, "wi":#wi, "ws":#ws, "wv":#wv, "wy":#wy, "ye":#ye, "yt":#yt, "yu":#yu, "za":#za, "zm":#zm, "zw":#zw
+
+_(275 country tlds)_
+
+<a name="Two-level_domains"></a><h2>Two-level domains</h2>
+
+_(876 Two-level domains excluding us special cases)_
+
+
+
+<a name="arpa"></a><h4>arpa</h4>
+e164.arpa
+
+"top":#main | "back":#Top-level_domains
+
+<a name="com"></a><h4>com</h4>
+au.com, br.com, cn.com, de.com, eu.com, gb.com, hu.com, no.com, qc.com, ru.com, sa.com, se.com, uk.com, us.com, uy.com, za.com
+
+"top":#main | "back":#Top-level_domains
+
+<a name="net"></a><h4>net</h4>
+de.net, gb.net, uk.net
+
+"top":#main | "back":#Top-level_domains
+
+<a name="org"></a><h4>org</h4>
+dk.org, eu.org
+
+"top":#main | "back":#Top-level_domains
+
+<a name="ac"></a><h4>ac</h4>
+com.ac, edu.ac, gov.ac, mil.ac, net.ac, org.ac
+
+"top":#main | "back":#Top-level_domains
+
+<a name="ae"></a><h4>ae</h4>
+ac.ae, co.ae, com.ae, gov.ae, net.ae, org.ae, pro.ae, sch.ae
+
+"top":#main | "back":#Top-level_domains
+
+<a name="ai"></a><h4>ai</h4>
+com.ai, edu.ai, gov.ai, org.ai
+
+"top":#main | "back":#Top-level_domains
+
+<a name="ar"></a><h4>ar</h4>
+com.ar, edu.ar, gov.ar, int.ar, mil.ar, net.ar, org.ar, uba.ar
+There is also a rare three-level domain esc.edu.ar that matches as a tld.
+
+"top":#main | "back":#Top-level_domains
+
+<a name="at"></a><h4>at</h4>
+ac.at, co.at, gv.at, or.at, priv.at
+
+"top":#main | "back":#Top-level_domains
+
+<a name="au"></a><h4>au</h4>
+asn.au, com.au, conf.au, csiro.au, edu.au, gov.au, id.au, info.au, net.au, org.au, otc.au, oz.au, telememo.au
+
+"top":#main | "back":#Top-level_domains
+
+<a name="az"></a><h4>az</h4>
+com.az, net.az, org.az
+
+"top":#main | "back":#Top-level_domains
+
+<a name="bb"></a><h4>bb</h4>
+com.bb, net.bb, org.bb,
+
+"top":#main | "back":#Top-level_domains
+
+<a name="be"></a><h4>be</h4>
+ac.be, belgie.be, dns.be, fgov.be
+
+"top":#main | "back":#Top-level_domains
+
+<a name="bh"></a><h4>bh</h4>
+com.bh, edu.bh, gov.bh, net.bh, org.bh
+
+"top":#main | "back":#Top-level_domains
+
+<a name="bm"></a><h4>bm</h4>
+com.bm, edu.bm, gov.bm, net.bm, org.bm
+
+"top":#main | "back":#Top-level_domains
+
+<a name="br"></a><h4>br</h4>
+art.br, com.br, etc.br, g12.br, gov.br, ind.br, inf.br, mil.br, net.br, org.br, psi.br, rec.br, sp.br, tmp.br
+
+"top":#main | "back":#Top-level_domains
+
+<a name="bs"></a><h4>bs</h4>
+com.bs, net.bs, org.bs
+
+"top":#main | "back":#Top-level_domains
+
+<a name="ca"></a><h4>ca</h4>
+ab.ca, bc.ca, mb.ca, nb.ca, nf.ca, nl.ca, ns.ca, nt.ca, nu.ca, on.ca, pe.ca, qc.ca, sk.ca, yk.ca
+
+"top":#main | "back":#Top-level_domains
+
+<a name="ck"></a><h4>ck</h4>
+co.ck, edu.ck, gov.ck, net.ck, org.ck
+
+"top":#main | "back":#Top-level_domains
+
+<a name="cn"></a><h4>cn</h4>
+ac.cn, ah.cn, bj.cn, com.cn, cq.cn, edu.cn, gd.cn, gov.cn, gs.cn, gx.cn, gz.cn, hb.cn, he.cn, hi.cn, hk.cn, hl.cn, hn.cn, jl.cn, js.cn, ln.cn, mo.cn, net.cn, nm.cn, nx.cn, org.cn, qh.cn, sc.cn, sh.cn, sn.cn, sx.cn, tj.cn, tw.cn, xj.cn, xz.cn, yn.cn, zj.cn
+
+"top":#main | "back":#Top-level_domains
+
+<a name="co"></a><h4>co</h4>
+arts.co, com.co, edu.co, firm.co, gov.co, info.co, int.co, mil.co, nom.co, org.co, rec.co, store.co, web.co
+
+"top":#main | "back":#Top-level_domains
+
+<a name="cr"></a><h4>cr</h4>
+ac.cr, co.cr, ed.cr, fi.cr, go.cr, or.cr, sa.cr
+
+"top":#main | "back":#Top-level_domains
+
+<a name="cu"></a><h4>cu</h4>
+com.cu, net.cu, org.cu
+
+"top":#main | "back":#Top-level_domains
+
+<a name="cy"></a><h4>cy</h4>
+ac.cy, com.cy, gov.cy, net.cy, org.cy
+
+"top":#main | "back":#Top-level_domains
+
+<a name="dk"></a><h4>dk</h4>
+co.dk,
+
+"top":#main | "back":#Top-level_domains
+
+<a name="do"></a><h4>do</h4>
+art.do, com.do, edu.do, gov.do, mil.do, net.do, org.do, web.do
+
+"top":#main | "back":#Top-level_domains
+
+<a name="dz"></a><h4>dz</h4>
+art.dz, ass.dz, com.dz, edu.dz, gov.dz, net.dz, org.dz, pol.dz
+
+"top":#main | "back":#Top-level_domains
+
+<a name="ec"></a><h4>ec</h4>
+com.ec, edu.ec, fin.ec, gov.ec, k12.ec, med.ec, mil.ec, net.ec, org.ec
+
+"top":#main | "back":#Top-level_domains
+
+<a name="eg"></a><h4>eg</h4>
+com.eg, edu.eg, eun.eg, gov.eg, net.eg, org.eg, sci.eg
+
+"top":#main | "back":#Top-level_domains
+
+<a name="et"></a><h4>et</h4>
+biz.et, com.et, edu.et, gov.et, info.et, name.et, net.et, org.et
+
+"top":#main | "back":#Top-level_domains
+
+<a name="fj"></a><h4>fj</h4>
+ac.fj, com.fj, gov.fj, id.fj, org.fj, school.fj
+
+"top":#main | "back":#Top-level_domains
+
+<a name="fk"></a><h4>fk</h4>
+ac.fk, com.fk, gov.fk, net.fk, nom.fk, org.fk
+
+"top":#main | "back":#Top-level_domains
+
+<a name="fr"></a><h4>fr</h4>
+aeroport.fr, assedic.fr, asso.fr, avocat.fr, avoues.fr, barreau.fr, cci.fr, chambagri.fr, chirurgiens-dentistes.fr, com.fr, experts-comptables.fr, geometre-expert.fr, gouv.fr, greta.fr, huissier-justice.fr, medecin.fr, nom.fr, notaires.fr, pharmacien.fr, port.fr, prd.fr, presse.fr, tm.fr, veterinaire.fr
+
+"top":#main | "back":#Top-level_domains
+
+<a name="ge"></a><h4>ge</h4>
+com.ge, edu.ge, gov.ge, mil.ge, net.ge, org.ge, pvt.ge
+
+"top":#main | "back":#Top-level_domains
+
+<a name="gg"></a><h4>gg</h4>
+ac.gg, alderney.gg, co.gg, gov.gg, guernsey.gg, ind.gg, ltd.gg, net.gg, org.gg, sark.gg, sch.gg
+
+"top":#main | "back":#Top-level_domains
+
+<a name="gu"></a><h4>gu</h4>
+com.gu, edu.gu, gov.gu, mil.gu, net.gu, org.gu
+
+"top":#main | "back":#Top-level_domains
+
+<a name="hk"></a><h4>hk</h4>
+com.hk, edu.hk, gov.hk, idv.hk, net.hk, org.hk,
+
+"top":#main | "back":#Top-level_domains
+
+<a name="hu"></a><h4>hu</h4>
+2000.hu, agrar.hu, bolt.hu, casino.hu, city.hu, co.hu, erotica.hu, erotika.hu, film.hu, forum.hu, games.hu, hotel.hu, info.hu, ingatlan.hu, jogasz.hu, konyvelo.hu, lakas.hu, media.hu, news.hu, org.hu, priv.hu, reklam.hu, sex.hu, shop.hu, sport.hu, suli.hu, szex.hu, tm.hu, tozsde.hu, utazas.hu, video.hu
+
+"top":#main | "back":#Top-level_domains
+
+<a name="id"></a><h4>id</h4>
+ac.id, co.id, go.id, mil.id, net.id, or.id
+
+"top":#main | "back":#Top-level_domains
+
+<a name="il"></a><h4>il</h4>
+ac.il, co.il, gov.il, idf.il, k12.il, muni.il, net.il, org.il
+
+"top":#main | "back":#Top-level_domains
+
+<a name="im"></a><h4>im</h4>
+ac.im, co.im, gov.im, net.im, nic.im, org.im
+
+The three-level domains lkd.co.im and plc.co.im are also in the ruleset, but improperly encoded as lkd.co\.im and plc.co\.im so they won't work.
+
+"top":#main | "back":#Top-level_domains
+
+<a name="in"></a><h4>in</h4>
+ac.in, co.in, ernet.in, firm.in, gen.in, gov.in, ind.in, mil.in, net.in, nic.in, org.in, res.in
+
+"top":#main | "back":#Top-level_domains
+
+<a name="je"></a><h4>je</h4>
+ac.je, co.je, gov.je, ind.je, jersey.je, ltd.je, net.je, org.je, sch.je
+
+"top":#main | "back":#Top-level_domains
+
+<a name="jo"></a><h4>jo</h4>
+com.jo, edu.jo, gov.jo, mil.jo, net.jo, org.jo
+
+"top":#main | "back":#Top-level_domains
+
+<a name="jp"></a><h4>jp</h4>
+ac.jp, ad.jp, aichi.jp, akita.jp, aomori.jp, chiba.jp, co.jp, ed.jp, ehime.jp, fukui.jp, fukuoka.jp, fukushima.jp, gifu.jp, go.jp, gov.jp, gr.jp, gunma.jp, hiroshima.jp, hokkaido.jp, hyogo.jp, ibaraki.jp, ishikawa.jp, iwate.jp, kagawa.jp, kagoshima.jp, kanagawa.jp, kanazawa.jp, kawasaki.jp, kitakyushu.jp, kobe.jp, kochi.jp, kumamoto.jp, kyoto.jp, lg.jp, matsuyama.jp, mie.jp, miyagi.jp, miyazaki.jp, nagano.jp, nagasaki.jp, nagoya.jp, nara.jp, ne.jp, net.jp, niigata.jp, oita.jp, okayama.jp, okinawa.jp, or.jp, org.jp, osaka.jp, saga.jp, saitama.jp, sapporo.jp, sendai.jp, shiga.jp, shimane.jp, shizuoka.jp, takamatsu.jp, tochigi.jp, tokushima.jp, tokyo.jp, tottori.jp, toyama.jp, utsunomiya.jp, wakayama.jp, yamagata.jp, yamaguchi.jp, yamanashi.jp, yokohama.jp
+
+"top":#main | "back":#Top-level_domains
+
+<a name="kh"></a><h4>kh</h4>
+com.kh, edu.kh, gov.kh, mil.kh, net.kh, org.kh, per.kh
+
+"top":#main | "back":#Top-level_domains
+
+<a name="kr"></a><h4>kr</h4>
+ac.kr, co.kr, go.kr, kyonggi.kr, ne.kr, or.kr, pe.kr, re.kr, seoul.kr
+
+"top":#main | "back":#Top-level_domains
+
+<a name="kw"></a><h4>kw</h4>
+com.kw, edu.kw, gov.kw, net.kw, org.kw
+
+"top":#main | "back":#Top-level_domains
+
+<a name="la"></a><h4>la</h4>
+com.la, net.la, org.la
+
+"top":#main | "back":#Top-level_domains
+
+<a name="lb"></a><h4>lb</h4>
+com.lb, edu.lb, gov.lb, mil.lb, net.lb, org.lb
+
+"top":#main | "back":#Top-level_domains
+
+<a name="lc"></a><h4>lc</h4>
+com.lc, edu.lc, gov.lc, net.lc, org.lc
+
+"top":#main | "back":#Top-level_domains
+
+<a name="lv"></a><h4>lv</h4>
+asn.lv, com.lv, conf.lv, edu.lv, gov.lv, id.lv, mil.lv, net.lv, org.lv
+
+"top":#main | "back":#Top-level_domains
+
+<a name="ly"></a><h4>ly</h4>
+com.ly, net.ly, org.ly
+
+"top":#main | "back":#Top-level_domains
+
+<a name="ma"></a><h4>ma</h4>
+ac.ma, co.ma, net.ma, org.ma, press.ma
+
+"top":#main | "back":#Top-level_domains
+
+<a name="mk"></a><h4>mk</h4>
+com.mk
+
+"top":#main | "back":#Top-level_domains
+
+<a name="mm"></a><h4>mm</h4>
+com.mm, edu.mm, gov.mm, net.mm, org.mm
+
+"top":#main | "back":#Top-level_domains
+
+<a name="mo"></a><h4>mo</h4>
+com.mo, edu.mo, gov.mo, net.mo, org.mo
+
+"top":#main | "back":#Top-level_domains
+
+<a name="mt"></a><h4>mt</h4>
+com.mt, edu.mt, net.mt, org.mt, tm.mt, uu.mt
+
+"top":#main | "back":#Top-level_domains
+
+<a name="mx"></a><h4>mx</h4>
+com.mx, net.mx, org.mx
+
+"top":#main | "back":#Top-level_domains
+
+<a name="my"></a><h4>my</h4>
+com.my, edu.my, gov.my, net.my, org.my
+
+"top":#main | "back":#Top-level_domains
+
+<a name="na"></a><h4>na</h4>
+alt.na, com.na, cul.na, edu.na, net.na, org.na, telecom.na, unam.na
+
+"top":#main | "back":#Top-level_domains
+
+<a name="nc"></a><h4>nc</h4>
+com.nc, net.nc, org.nc
+
+"top":#main | "back":#Top-level_domains
+
+<a name="ng"></a><h4>ng</h4>
+ac.ng, com.ng, edu.ng, gov.ng, net.ng, org.ng, sch.ng
+
+"top":#main | "back":#Top-level_domains
+
+<a name="ni"></a><h4>ni</h4>
+com.ni, edu.ni, gob.ni, net.ni, nom.ni, org.ni
+
+"top":#main | "back":#Top-level_domains
+
+<a name="no"></a><h4>no</h4>
+tel.no
+
+"top":#main | "back":#Top-level_domains
+
+<a name="np"></a><h4>np</h4>
+com.np, edu.np, gov.np, net.np, org.np
+
+"top":#main | "back":#Top-level_domains
+
+<a name="nr"></a><h4>nr</h4>
+fax.nr, mob.nr, mobil.nr, mobile.nr, tel.nr, tlf.nr
+
+"top":#main | "back":#Top-level_domains
+
+<a name="nz"></a><h4>nz</h4>
+ac.nz, co.nz, cri.nz, geek.nz, gen.nz, govt.nz, iwi.nz, maori.nz, mil.nz, net.nz, org.nz, school.nz
+
+"top":#main | "back":#Top-level_domains
+
+<a name="om"></a><h4>om</h4>
+ac.om, biz.om, co.om, com.om, edu.om, gov.om, med.om, mod.om, museum.om, net.om, org.om, pro.om
+
+"top":#main | "back":#Top-level_domains
+
+<a name="pa"></a><h4>pa</h4>
+ac.pa, com.pa, edu.pa, gob.pa, net.pa, org.pa, sld.pa
+
+"top":#main | "back":#Top-level_domains
+
+<a name="pe"></a><h4>pe</h4>
+com.pe, edu.pe, gob.pe, mil.pe, net.pe, nom.pe, org.pe
+
+"top":#main | "back":#Top-level_domains
+
+<a name="pg"></a><h4>pg</h4>
+ac.pg, com.pg, net.pg
+
+"top":#main | "back":#Top-level_domains
+
+<a name="ph"></a><h4>ph</h4>
+com.ph, mil.ph, net.ph, ngo.ph, org.ph
+
+"top":#main | "back":#Top-level_domains
+
+<a name="pk"></a><h4>pk</h4>
+biz.pk, com.pk, edu.pk, fam.pk, gob.pk, gok.pk, gon.pk, gop.pk, gos.pk, gov.pk, net.pk, org.pk, web.pk
+
+"top":#main | "back":#Top-level_domains
+
+<a name="pl"></a><h4>pl</h4>
+agro.pl, aid.pl, atm.pl, auto.pl, biz.pl, com.pl, edu.pl, gmina.pl, gsm.pl, info.pl, mail.pl, media.pl, miasta.pl, mil.pl, net.pl, nieruchomosci.pl, nom.pl, org.pl, pc.pl, powiat.pl, priv.pl, realestate.pl, rel.pl, sex.pl, shop.pl, sklep.pl, sos.pl, szkola.pl, targi.pl, tm.pl, tourism.pl, travel.pl, turystyka.pl
+
+"top":#main | "back":#Top-level_domains
+
+<a name="ps"></a><h4>ps</h4>
+edu.ps, gov.ps, plo.ps, sec.ps
+
+"top":#main | "back":#Top-level_domains
+
+<a name="py"></a><h4>py</h4>
+com.py, edu.py, net.py, org.py
+
+"top":#main | "back":#Top-level_domains
+
+<a name="qa"></a><h4>qa</h4>
+com.qa, edu.qa, gov.qa, net.qa, org.qa
+
+"top":#main | "back":#Top-level_domains
+
+<a name="re"></a><h4>re</h4>
+asso.re, com.re, nom.re
+
+"top":#main | "back":#Top-level_domains
+
+<a name="ru"></a><h4>ru</h4>
+com.ru, net.ru, org.ru, pp.ru
+
+"top":#main | "back":#Top-level_domains
+
+<a name="sa"></a><h4>sa</h4>
+com.sa, edu.sa, gov.sa, med.sa, net.sa, org.sa, pub.sa, sch.sa
+
+"top":#main | "back":#Top-level_domains
+
+<a name="sb"></a><h4>sb</h4>
+com.sb, edu.sb, gov.sb, net.sb, org.sb
+
+"top":#main | "back":#Top-level_domains
+
+<a name="sd"></a><h4>sd</h4>
+com.sd, edu.sd, gov.sd, med.sd, net.sd, org.sd, sch.sd
+
+"top":#main | "back":#Top-level_domains
+
+<a name="sg"></a><h4>sg</h4>
+com.sg, edu.sg, gov.sg, net.sg, org.sg, per.sg
+
+"top":#main | "back":#Top-level_domains
+
+<a name="sh"></a><h4>sh</h4>
+com.sh, edu.sh, gov.sh, mil.sh, net.sh, org.sh
+
+"top":#main | "back":#Top-level_domains
+
+<a name="sv"></a><h4>sv</h4>
+com.sv, edu.sv, gob.sv, org.sv, red.sv
+
+"top":#main | "back":#Top-level_domains
+
+<a name="sy"></a><h4>sy</h4>
+com.sy, gov.sy, net.sy, org.sy
+
+"top":#main | "back":#Top-level_domains
+
+<a name="th"></a><h4>th</h4>
+ac.th, co.th, go.th, net.th, or.th
+
+"top":#main | "back":#Top-level_domains
+
+<a name="tn"></a><h4>tn</h4>
+com.tn, edunet.tn, ens.tn, fin.tn, gov.tn, ind.tn, info.tn, intl.tn, nat.tn, net.tn, org.tn, rnrt.tn, rns.tn, rnu.tn, tourism.tn
+
+"top":#main | "back":#Top-level_domains
+
+<a name="tr"></a><h4>tr</h4>
+bbs.tr, com.tr, edu.tr, gen.tr, gov.tr, k12.tr, mil.tr, net.tr, org.tr
+
+"top":#main | "back":#Top-level_domains
+
+<a name="tt"></a><h4>tt</h4>
+at.tt, au.tt, be.tt, biz.tt, ca.tt, co.tt, com.tt, de.tt, dk.tt, edu.tt, es.tt, eu.tt, fr.tt, gov.tt, info.tt, it.tt, name.tt, net.tt, nic.tt, org.tt, pro.tt, se.tt, uk.tt, us.tt
+
+"top":#main | "back":#Top-level_domains
+
+<a name="tv"></a><h4>tv</h4>
+co.tv
+
+"top":#main | "back":#Top-level_domains
+
+<a name="tw"></a><h4>tw</h4>
+com.tw, edu.tw, gove.tw, idv.tw, net.tw, org.tw
+
+"top":#main | "back":#Top-level_domains
+
+<a name="ua"></a><h4>ua</h4>
+com.ua, edu.ua, gov.ua, net.ua, org.ua
+
+"top":#main | "back":#Top-level_domains
+
+<a name="ug"></a><h4>ug</h4>
+ac.ug, co.ug, go.ug, or.ug
+
+"top":#main | "back":#Top-level_domains
+
+<a name="uk"></a><h4>uk</h4>
+ac.uk, co.uk, edu.uk, gov.uk, ltd.uk, me.uk, mod.uk, net.uk, nhs.uk, nic.uk, org.uk, plc.uk, police.uk, sch.uk
+For some reason the magic tld rule also matches demon.co.uk, a UK ISP.
+
+"top":#main | "back":#Top-level_domains
+
+<a name="us"></a><h4>us</h4>
+dni.us, fed.us
+
+There are additionally rules to match US cities and counties written e.g. ci.nyc.ny.us or co.orange.ny.us (for New York City, and Orange County respectively), and US state bodies e.g. state.ny.us or k12.ny.us - the full list of state bodies is k12, cc, tec, lib, state, gen.
+
+"top":#main | "back":#Top-level_domains
+
+<a name="uy"></a><h4>uy</h4>
+com.uy, edu.uy, gub.uy, mil.uy, net.uy, org.uy
+
+"top":#main | "back":#Top-level_domains
+
+<a name="ve"></a><h4>ve</h4>
+arts.ve, bib.ve, co.ve, com.ve, edu.ve, firm.ve, gov.ve, info.ve, int.ve, mil.ve, net.ve, nom.ve, org.ve, rec.ve, store.ve, tec.ve, web.ve
+
+"top":#main | "back":#Top-level_domains
+
+<a name="vi"></a><h4>vi</h4>
+co.vi, net.vi, org.vi
+
+"top":#main | "back":#Top-level_domains
+
+<a name="vn"></a><h4>vn</h4>
+ac.vn, biz.vn, com.vn, edu.vn, gov.vn, health.vn, info.vn, int.vn, name.vn, net.vn, org.vn, pro.vn
+
+"top":#main | "back":#Top-level_domains
+
+<a name="vu"></a><h4>vu</h4>
+ch.vu, com.vu, de.vu, edu.vu, fr.vu, net.vu, org.vu
+
+"top":#main | "back":#Top-level_domains
+
+<a name="ws"></a><h4>ws</h4>
+com.ws, edu.ws, gov.ws, net.ws, org.ws
+
+"top":#main | "back":#Top-level_domains
+
+<a name="ye"></a><h4>ye</h4>
+com.ye, edu.ye, gov.ye, mil.ye, net.ye, org.ye
+
+"top":#main | "back":#Top-level_domains
+
+<a name="yu"></a><h4>yu</h4>
+ac.yu, co.yu, edu.yu, org.yu
+
+"top":#main | "back":#Top-level_domains
+
+<a name="za"></a><h4>za</h4>
+ac.za, alt.za, bourse.za, city.za, co.za, edu.za, gov.za, law.za, mil.za, net.za, ngo.za, nom.za, org.za, school.za, tm.za, web.za
+
+"top":#main | "back":#Top-level_domains
+
+<a name="zw"></a><h4>zw</h4>
+ac.zw, co.zw, gov.zw, org.zw
+
+"top":#main | "back":#Top-level_domains
