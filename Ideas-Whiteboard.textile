@@ -9,6 +9,10 @@ As the name implies, this is a "whiteboard" or brainstorming area for ideas on h
 * Do not treat a <tt>text/html</tt> page as a user script. (Is this breaking?)
 * A GM_ API to provide access to a SQLite database.
 * Script updating, something like how extensions can update.
+* Make script management console itself greasemonkeyable?
+* Add @content-type based @include
+** ...with a default that has the DOM/BOM most user scripts expect (some text/html variant?)
+** ...and potentially make Greasemonkeying image/* content types possible
 
 <h1>Breaking Changes</h1>
 
