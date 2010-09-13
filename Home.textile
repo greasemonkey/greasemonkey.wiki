@@ -1,4 +1,4 @@
-h2. Welcome
+h2. Welcomm
 
 Welcome to the greasemonkey wiki! This is the “developers wiki”, about development of Greasemonkey itself. If you are a user looking for support using Greasemonkey, or writing Greasemonkey scripts, please take a look at:
 
