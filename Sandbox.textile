@@ -1,7 +1,0 @@
-For "security":security reasons, modern "versions":version-history of "Greasemonkey":greasemonkey execute each script in a _"sandbox"_, which isolates trusted "user script":user-script code from potentially malicious web page code.
-
-Documentation for "Component.utils.Sandbox":http://developer.mozilla.org/en/docs/Components.utils.Sandbox at "Component.utils":http://developer.mozilla.org/en/Components.utils page. There is documentation for "Components.utils.evalInSandbox":http://developer.mozilla.org/en/Components.utils.evalInSandbox which gives an example of @Sandbox@ usage.
-
-For information on sandboxes in general, see "Wikipedia's article on the topic":http://en.wikipedia.org/wiki/Sandbox_%28computer_security%29.
-
-See also the effects that "XPCNativeWrappers":xpcnativewrapper have on the Sandbox's relationship to the content page.
