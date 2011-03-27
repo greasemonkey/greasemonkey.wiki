@@ -6,8 +6,8 @@ Welcome to the greasemonkey wiki! This is the “developers wiki”, about devel
     * The "user support wiki":http://wiki.greasespot.net/ for documentation and reference
     * The "greasemonkey-users":http://groups.google.com/group/greasemonkey-users mailing list for questions that still aren’t answered
 
-Greasemonkey has recently migrated to GitHub, and thus git as a version control system. We’re still working out how exactly we would like to organize the project, but we can say:
-
+To contribute to Greasemonkey:
 Create a "github fork":http://github.com/greasemonkey/greasemonkey/fork of the code, and make whatever changes you like, in your own branch. If we also like those changes, we can easily incorporate them into the official Greasemonkey extension.
+All changes should be isolated into their own branches.
 
-Which changes will we like? If it’s a properly logged "issue":http://github.com/greasemonkey/greasemonkey/issues and at least one of the core maintainers has voted positively, then it’s quite likely. Otherwise, it might be a good idea to collaborate with us via the "greasemonkey-dev":http://groups.google.com/group/greasemonkey-dev mailing list. That’s also a very good way to introduce yourself to the community, learn how we operate, and who the core maintainers are.
+Which changes will we like? If it’s a properly logged "issue":http://github.com/greasemonkey/greasemonkey/issues and tagged with a version number, then we definitely plan to do it. Otherwise, it might be a good idea to collaborate with us via the "greasemonkey-dev":http://groups.google.com/group/greasemonkey-dev mailing list. That’s also a very good way to introduce yourself to the community, learn how we operate, and who the core maintainers are.
