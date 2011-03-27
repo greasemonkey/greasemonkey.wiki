@@ -9,12 +9,28 @@ When making test scripts, please follow this format:
 * Include some sort of unique identifier, something not already taken.
 * Do not specify any <tt>@include</tt> or <tt>@exclude</tt> unless it is ''required'' for the test to behave properly.
 * If a domain must be specified (e.g. the URL for a request, image, etc.) use <tt>example.com</tt>, <tt>example.net</tt>, or <tt>example.org</tt> if at all possible.
- 
+
 Specifically, please do not just call the script "test".
 Later on, it will be difficult to sort out from a dozen other scripts just called "test".
 
 = Greasemonkey =
 == GM_registerMenuCommand ==
+=== Simple ===
+https://gist.github.com/889613
+
+This script should create a menu item labeled "Simple menu command" that displays "Simple menu command runs" in the console when selected with either the mouse or the keyboard.
+
+=== Access Key ===
+https://gist.github.com/889616
+
+This script should be the same as "simple" except that the access key "A" should work for selecting the menu command (and the strings are slightly different).
+
+=== Accelerator ===
+https://gist.github.com/889620
+
+This script should function very similarly to the above, except:
+* The menu item should display the accelerator key, "Ctrl+Shift+C".
+* Pressing this accelerator key should always (?) cause the console to display the corresponding text.
 
 == GM_setValue ==
 === 1 ===
