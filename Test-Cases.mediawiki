@@ -1,0 +1,34 @@
+Many of the test cases listed below use <tt>[https://developer.mozilla.org/en/window.dump dump()]</tt> for debugging output.
+This is especially useful for running tests, as you don't need to click 'OK' on the alert window, you can just watch for the text to appear and move on.
+To see this output, make sure you pass `-console` to Firefox when starting, and have "
+
+The best way to provide a test case is to make a [https://gist.github.com/ gist] named `something.user.js`.
+The "raw" link on this gist page will install as a user script.
+When making test scripts, please follow this format:
+* Specify an `@name`, including the name of the function you are testing.
+* Include some sort of unique identifier, something not already taken.
+
+Specifically, please do not just call the script "test".
+Later on, it will be difficult to sort out from a dozen other scripts just called "test".
+
+= Greasemonkey =
+== GM_registerMenuCommand ==
+
+== GM_setValue ==
+=== 1 ===
+https://gist.github.com/753280
+
+foo
+
+== GM_xmlhttpRequest =-
+=== Basic ===
+https://gist.github.com/888680
+
+The minimum to make a request.
+Should display in the console, in this order:
+<pre>starting gm_xhr ... done
+gm_xhr loaded</pre>
+
+= Browser Features =
+== document.write() ==
+https://gist.github.com/800309
