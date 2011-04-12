@@ -46,7 +46,7 @@ And:
 * The counter continues increasing when Greasemonkey is reinstalled/upgraded.
 * The counter continues increasing when the script is reinstalled/upgraded.
 
-== GM_xmlhttpRequest =-
+== GM_xmlhttpRequest ==
 === Basic ===
 https://gist.github.com/888680
 
@@ -54,6 +54,13 @@ The minimum to make a request.
 Should display in the console, in this order:
 <pre>starting gm_xhr ... done
 gm_xhr loaded</pre>
+
+== Metadata ==
+=== Duplicate values ===
+https://gist.github.com/916130
+
+As described in #1233.
+All parsed values, when duplicated, should contain the latest value.
 
 = Browser Features =
 == document.write() ==
