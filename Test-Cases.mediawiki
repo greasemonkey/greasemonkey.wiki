@@ -25,12 +25,11 @@ https://gist.github.com/889616
 
 This script should be the same as "simple" except that the access key "A" should work for selecting the menu command (and the strings are slightly different).
 
-=== Accelerator ===
-https://gist.github.com/889620
+=== Order ===
+https://gist.github.com/945148
 
-This script should function very similarly to the above, except:
-* The menu item should display the accelerator key, "Ctrl+Shift+C".
-* Pressing this accelerator key should always (?) cause the console to display the corresponding text.
+This script should create three menu items, "one" "two" and "three".
+They should appear in that order.
 
 == GM_setValue ==
 === 1 ===
