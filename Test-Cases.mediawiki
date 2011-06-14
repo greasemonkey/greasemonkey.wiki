@@ -14,6 +14,9 @@ Specifically, please do not just call the script "test".
 Later on, it will be difficult to sort out from a dozen other scripts just called "test".
 
 = Greasemonkey =
+== GM_openInTab ==
+https://gist.github.com/792617
+
 == GM_registerMenuCommand ==
 === Simple ===
 https://gist.github.com/889613
@@ -60,6 +63,12 @@ https://gist.github.com/916130
 
 As described in #1233.
 All parsed values, when duplicated, should contain the latest value.
+
+== Others ==
+=== Logging ===
+https://gist.github.com/932439
+
+Both <tt>GM_log()</tt> and <tt>console.log()</tt>.
 
 = Browser Features =
 == document.write() ==
