@@ -64,6 +64,13 @@ https://gist.github.com/916130
 As described in #1233.
 All parsed values, when duplicated, should contain the latest value.
 
+=== @icon ===
+https://gist.github.com/1072748
+When @icon refers to a bad URL, it should not cause installation to fail.
+
+https://gist.github.com/919997
+Editing the @icon URL should work immediately.
+
 == Others ==
 === Logging ===
 https://gist.github.com/932439
