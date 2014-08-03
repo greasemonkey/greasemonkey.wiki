@@ -2,7 +2,7 @@ h2. Welcome
 
 Welcome to the greasemonkey wiki! This is the “developers wiki”, about development of Greasemonkey itself. If you are a user looking for support using Greasemonkey, or writing Greasemonkey scripts, please take a look at:
 
-    * "userscripts.org":http://userscripts.org/ for scripts
+    * The "user support wiki - User Script Hosting":http://wiki.greasespot.net/User_Script_Hosting for scripts
     * The "user support wiki":http://wiki.greasespot.net/ for documentation and reference
     * The "greasemonkey-users":http://groups.google.com/group/greasemonkey-users mailing list for questions that still aren’t answered
 
