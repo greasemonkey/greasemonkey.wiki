@@ -14,7 +14,7 @@ Authoring user scripts should be as straightforward as possible.  Advanced featu
 
 h1. Compatibility
 
-Greasemonkey has "millions of users":http://www.greasespot.net/2009/09/who-uses-greasemonkey.html and "tens of thousands of scripts":http://userscripts.org/scripts exist.  We never want to introduce a change that causes a significant portion of these users to have problems, or scripts to break.  This means, for better or worse, we live with the design decisions in the past, and adapt our future changes to ensure that they continue to exist and work as they always have.
+Greasemonkey has "millions of users":http://www.greasespot.net/2009/09/who-uses-greasemonkey.html and "tens of thousands of scripts":https://greasyfork.org/scripts exist.  We never want to introduce a change that causes a significant portion of these users to have problems, or scripts to break.  This means, for better or worse, we live with the design decisions in the past, and adapt our future changes to ensure that they continue to exist and work as they always have.
 
 h1. Safety
 
